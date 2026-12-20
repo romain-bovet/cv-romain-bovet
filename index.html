@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Romain Bovet — CV 3D Interactif (Réseau de Neurones)</title>
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS 3.4.17 CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: IBM Plex Sans & IBM Plex Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -24,7 +24,7 @@
     :root {
       --bg-base: #f2f5f7;
       --ink-slate: #0f172a;
-      --brain-color: #6366f1;
+      --brain-color: #4f46e5;
       --edu-color: #2563eb;
       --exp-color: #d97706;
       --skill-color: #059669;
@@ -47,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Soft off-white / slate-50 radial scientific backdrop */
+    /* Fond scientifique épuré */
     #canvas-container {
       position: fixed;
       inset: 0;
@@ -58,7 +58,7 @@
       touch-action: none;
     }
 
-    /* Floating 3D-projected node labels */
+    /* Étiquettes flottantes projetées depuis la 3D */
     .node-label {
       position: fixed;
       top: 0;
@@ -68,13 +68,10 @@
       pointer-events: auto;
       cursor: pointer;
       user-select: none;
-      transition: opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-      border-radius: 9999px;
+      transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      background: rgba(250, 252, 253, 0.94);
+      border: 1px solid rgba(15, 31, 43, 0.16);
+      border-radius: 4px;
       display: flex;
       align-items: center;
       gap: 0.4rem;
@@ -85,22 +82,20 @@
     .node-label.hub-label {
       padding: 0.4rem 0.85rem;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .node-label.sub-label {
       padding: 0.22rem 0.6rem;
       font-size: 0.65rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.82);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      background: rgba(255, 255, 255, 0.88);
     }
 
     .node-label:hover,
     .node-label.hovered,
     .node-label.active {
-      background: rgba(255, 255, 255, 1);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      background: #ffffff;
       border-color: currentColor;
       z-index: 18;
     }
@@ -117,16 +112,14 @@
       height: 6px;
     }
 
-    /* Glassmorphism panels */
+    /* Panneaux plats style planche de microscopie */
     .glass-panel {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 16px 44px rgba(15, 23, 42, 0.09);
+      background: rgba(250, 252, 253, 0.94);
+      border: 1px solid rgba(15, 31, 43, 0.14);
+      box-shadow: none;
     }
 
-    /* Right detail drawer */
+    /* Tiroir de détails à droite */
     #detail-drawer {
       position: fixed;
       top: 5.2rem;
@@ -134,11 +127,11 @@
       bottom: 5.6rem;
       width: min(460px, calc(100vw - 2.5rem));
       z-index: 30;
-      border-radius: 1.25rem;
+      border-radius: 10px;
       transform: translateX(calc(100% + 2.5rem));
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -167,7 +160,7 @@
       background: rgba(15, 23, 42, 0.3);
     }
 
-    /* Classic 2D CV View overlay */
+    /* Vue CV classique 2D imprimable */
     #classic-view {
       position: fixed;
       inset: 0;
@@ -187,12 +180,43 @@
     .nav-pill.active {
       background: #0f172a;
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
     }
 
     .lang-btn.active {
       background: #0f172a;
       color: #ffffff;
+    }
+
+    /* Typographie scientifique */
+    h1, #drawer-title {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-weight: 600 !important;
+      letter-spacing: 0 !important;
+    }
+
+    #detail-drawer [class*="rounded-2xl"],
+    #classic-view [class*="rounded-2xl"] {
+      border-radius: 6px;
+    }
+
+    #detail-drawer .shadow-sm,
+    #classic-view .shadow-sm {
+      box-shadow: none;
+    }
+
+    #detail-drawer .uppercase,
+    #classic-view .uppercase {
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Barre d'échelle 10 µm */
+    .scalebar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .scalebar { display: none; }
     }
 
     @media (max-width: 640px) {
@@ -227,7 +251,8 @@
       #canvas-container,
       #hud-overlay,
       #labels-container,
-      #detail-drawer {
+      #detail-drawer,
+      .scalebar {
         display: none !important;
       }
       #classic-view {
@@ -240,36 +265,25 @@
         display: none !important;
       }
     }
-    /* === Restyle neurosciences : planche de microscopie, traits fins, aplats === */
-    h1, #drawer-title { font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600 !important; letter-spacing: 0 !important; }
-    .glass-panel { background: rgba(250, 252, 253, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid rgba(15, 31, 43, 0.14); box-shadow: none; }
-    #detail-drawer { border-radius: 10px; }
-    .node-label { background: rgba(250, 252, 253, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border: 1px solid rgba(15, 31, 43, 0.16); border-radius: 4px; }
-    .node-label.hub-label { font-weight: 600; }
-    .node-label:hover, .node-label.hovered, .node-label.active { box-shadow: none; background: #ffffff; border-color: currentColor; }
-    #detail-drawer [class*="rounded-2xl"], #classic-view [class*="rounded-2xl"] { border-radius: 6px; }
-    #detail-drawer .shadow-sm, #classic-view .shadow-sm { box-shadow: none; }
-    #detail-drawer .uppercase, #classic-view .uppercase { text-transform: none; letter-spacing: 0; }
-    .scalebar { position: fixed; left: 1.5rem; bottom: 1.7rem; z-index: 11; display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: #51606b; pointer-events: none; }
-    .scalebar span { display: block; width: 56px; border-top: 2px solid #0f1f2b; }
-    @media (max-width: 900px) { .scalebar { display: none; } }
-    @media (prefers-reduced-motion: reduce) { #detail-drawer, .node-label { transition: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #detail-drawer, .node-label { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <!-- 3D WebGL Canvas Container -->
+  <!-- Conteneur WebGL 3D -->
   <div id="canvas-container" aria-label="Réseau de neurones 3D interactif"></div>
-  <div class="scalebar" aria-hidden="true"><span></span>10 µm</div>
 
-  <!-- Projected Floating HTML Labels -->
+  <!-- Étiquettes HTML flottantes -->
   <div id="labels-container" class="pointer-events-none fixed inset-0 z-10"></div>
 
-  <!-- Minimal HUD Overlay -->
+  <!-- Interface HUD minimale -->
   <div id="hud-overlay" class="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-4 sm:p-6">
-    <!-- Top Bar -->
+    <!-- Barre supérieure -->
     <div class="flex items-start justify-between gap-3">
-      <!-- Brand / Header -->
-      <div class="pointer-events-auto glass-panel rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 max-w-md">
+      <!-- En-tête -->
+      <div class="pointer-events-auto glass-panel rounded-md px-4 py-3 sm:px-5 sm:py-3.5 max-w-md">
         <div class="flex items-center gap-2.5">
           <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <circle cx="10" cy="15" r="3.4" fill="#4f46e5"/>
@@ -277,38 +291,37 @@
             <circle cx="25.6" cy="9" r="1.7" stroke="#d97706" stroke-width="1.3"/>
             <circle cx="25.6" cy="21" r="1.7" stroke="#059669" stroke-width="1.3"/>
           </svg>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+          <h1 class="text-lg sm:text-xl text-slate-900 leading-none">
             ROMAIN BOVET
           </h1>
         </div>
-        <p id="hud-subtitle" class="mt-1.5 text-[11px] sm:text-xs font-medium text-slate-500"></p>
       </div>
 
-      <!-- Top Right: FR | EN | DE Language Switcher -->
+      <!-- Sélecteur trilingue FR | EN | DE -->
       <div class="pointer-events-auto flex items-center gap-2">
         <div
-          class="glass-panel rounded-xl p-1 flex items-center gap-0.5 text-xs font-bold"
+          class="glass-panel rounded-md p-1 flex items-center gap-0.5 text-xs font-bold"
           role="group"
           aria-label="Language switcher"
         >
           <button
             id="btn-lang-fr"
             type="button"
-            class="lang-btn active rounded-lg px-2.5 py-1.5 transition text-slate-600 hover:text-slate-900"
+            class="lang-btn active rounded px-2.5 py-1.5 transition text-slate-600 hover:text-slate-900"
           >
             FR
           </button>
           <button
             id="btn-lang-en"
             type="button"
-            class="lang-btn rounded-lg px-2.5 py-1.5 transition text-slate-600 hover:text-slate-900"
+            class="lang-btn rounded px-2.5 py-1.5 transition text-slate-600 hover:text-slate-900"
           >
             EN
           </button>
           <button
             id="btn-lang-de"
             type="button"
-            class="lang-btn rounded-lg px-2.5 py-1.5 transition text-slate-600 hover:text-slate-900"
+            class="lang-btn rounded px-2.5 py-1.5 transition text-slate-600 hover:text-slate-900"
           >
             DE
           </button>
@@ -316,9 +329,9 @@
       </div>
     </div>
 
-    <!-- Bottom Pill Navigation Bar -->
+    <!-- Barre de navigation inférieure -->
     <div class="flex flex-col items-center gap-2">
-      <div id="hud-controls-hint" class="hidden sm:flex items-center gap-2 text-[11px] font-medium text-slate-500 bg-white/75 backdrop-blur-md px-3.5 py-1 rounded-full border border-white/80"></div>
+      <div id="hud-controls-hint" class="hidden sm:flex items-center gap-2 text-[11px] font-medium text-slate-500 bg-white/80 px-3.5 py-1 rounded border border-slate-200/80"></div>
 
       <nav
         aria-label="Navigation"
@@ -327,15 +340,15 @@
         <button
           type="button"
           data-target="brain"
-          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white/80"
+          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white"
         >
-          <span class="w-2 h-2 rounded-full bg-[#6366f1]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#4f46e5]"></span>
           <span id="nav-brain"></span>
         </button>
         <button
           type="button"
           data-target="edu_hub"
-          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white/80"
+          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white"
         >
           <span class="w-2 h-2 rounded-full bg-[#2563eb]"></span>
           <span id="nav-edu"></span>
@@ -343,7 +356,7 @@
         <button
           type="button"
           data-target="exp_hub"
-          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white/80"
+          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white"
         >
           <span class="w-2 h-2 rounded-full bg-[#d97706]"></span>
           <span id="nav-exp"></span>
@@ -351,7 +364,7 @@
         <button
           type="button"
           data-target="skill_hub"
-          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white/80"
+          class="nav-pill rounded-full px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap flex items-center gap-1.5 text-slate-700 hover:bg-white"
         >
           <span class="w-2 h-2 rounded-full bg-[#059669]"></span>
           <span id="nav-skill"></span>
@@ -359,7 +372,7 @@
         <button
           type="button"
           id="btn-reset-view"
-          class="rounded-full px-3 py-2 text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-white/80"
+          class="rounded-full px-3 py-2 text-xs font-semibold transition whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-white"
         >
           <span id="nav-reset"></span>
         </button>
@@ -377,26 +390,26 @@
     </div>
   </div>
 
-  <!-- Right Glassmorphism Detail Drawer -->
+  <!-- Tiroir de détails à droite -->
   <aside id="detail-drawer" class="glass-panel" aria-live="polite">
-    <div id="drawer-accent" class="h-1.5 w-full shrink-0"></div>
-    <div class="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-200/70 shrink-0">
+    <div id="drawer-accent" class="h-1 w-full shrink-0"></div>
+    <div class="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-200/80 shrink-0">
       <div class="min-w-0">
         <div class="flex items-center gap-2 mb-1.5 flex-wrap">
-          <span id="drawer-badge" class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"></span>
+          <span id="drawer-badge" class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full"></span>
           <button
             id="btn-back-parent"
             type="button"
             class="hidden text-[11px] font-semibold text-slate-500 hover:text-slate-900 underline underline-offset-2 transition"
           ></button>
         </div>
-        <h2 id="drawer-title" class="text-lg font-extrabold text-slate-900 leading-tight"></h2>
+        <h2 id="drawer-title" class="text-lg text-slate-900 leading-tight"></h2>
       </div>
       <button
         id="btn-close-drawer"
         type="button"
-        aria-label="Close"
-        class="rounded-lg p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition shrink-0"
+        aria-label="Fermer"
+        class="rounded-md p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition shrink-0"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -406,32 +419,22 @@
     <div id="drawer-content" class="custom-scroll overflow-y-auto px-5 py-4 space-y-4 text-sm text-slate-700 flex-1"></div>
   </aside>
 
-  <!-- Classic 2D Printable CV View -->
-  <section id="classic-view" aria-label="Classic Printable CV">
-    <div class="sticky top-0 z-10 no-print bg-[#f2f5f7]/92 backdrop-blur-md border-b border-slate-200/80">
+  <!-- Vue CV Classique 2D Imprimable -->
+  <section id="classic-view" aria-label="CV Classique Imprimable">
+    <div class="sticky top-0 z-10 no-print bg-[#f2f5f7]/95 border-b border-slate-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#6366f1]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#4f46e5]"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-[#d97706]"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>
-          <span id="classic-header-label" class="ml-2 text-xs font-semibold text-slate-600 uppercase tracking-wider"></span>
+          <span id="classic-header-label" class="ml-2 text-xs font-semibold text-slate-600"></span>
         </div>
         <div class="flex items-center gap-2">
           <button
-            type="button"
-            onclick="window.print()"
-            class="rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3.5 py-2 text-xs font-semibold transition flex items-center gap-1.5"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            <span id="classic-print-btn"></span>
-          </button>
-          <button
             id="btn-back-3d"
             type="button"
-            class="rounded-xl bg-slate-900 hover:bg-slate-700 text-white px-3.5 py-2 text-xs font-semibold transition flex items-center gap-1.5"
+            class="rounded-md bg-slate-900 hover:bg-slate-700 text-white px-3.5 py-2 text-xs font-semibold transition flex items-center gap-1.5"
           >
             <span id="classic-back-btn"></span>
           </button>
@@ -443,14 +446,14 @@
 
   <script>
     /**
-     * Global state: default language is French ('fr').
+     * État global : langue par défaut en français ('fr').
      */
     let currentLang = 'fr';
     let activeNodeId = 'overview';
     let hoveredNodeId = null;
 
     /**
-     * Reusable inline SVG icons for visually rich drawer cards.
+     * Icônes SVG réutilisables pour les fiches détaillées.
      */
     const ICONS = {
       grad: `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`,
@@ -464,7 +467,21 @@
     };
 
     /**
-     * Localized UI strings (FR | EN | DE).
+     * Icônes SVG minimalistes pour les centres d'intérêt (FR | EN | DE).
+     */
+    const INTEREST_ICONS = {
+      tennis: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.5 6.5c3.5 3.5 3.5 7.5 0 11M18.5 6.5c-3.5 3.5-3.5 7.5 0 11"/></svg>`,
+      volleyball: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 7.8 4.5M3.6 15.5A9 9 0 0 1 12 3M19.8 16.5A9 9 0 0 1 6.2 19.5"/></svg>`,
+      hockey: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4l7.5 13.5a2 2 0 0 0 1.7 1H19"/><circle cx="6.5" cy="19" r="1.5"/></svg>`,
+      cycling: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6.5" cy="16.5" r="3.5"/><circle cx="17.5" cy="16.5" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 16.5l4-6h4l3 6M10.5 10.5l-1.5-3h3"/></svg>`,
+      drums: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v8c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path stroke-linecap="round" d="M4 4l6 4M20 4l-6 4"/></svg>`,
+      logic: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l12-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+      gaming: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="4"/><path stroke-linecap="round" d="M8 12h4M10 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>`,
+      cinema: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M17 10h4M3 14h4M17 14h4"/></svg>`
+    };
+
+    /**
+     * Textes localisés (FR | EN | DE).
      */
     const UI_TEXT = {
       fr: {
@@ -477,8 +494,7 @@
         navReset: 'Réinitialiser',
         navClassic: 'Vue CV Classique',
         backToBranch: '← Retour à la branche',
-        classicHeader: 'CV 2D imprimable — Romain Bovet',
-        classicPrint: 'Imprimer / PDF',
+        classicHeader: 'CV 2D — Romain Bovet',
         classicBack: 'Retour à la vue 3D',
         introTitle: 'À propos',
         intro: 'Diplômé d’un Master en biologie médicale spécialisé en neurosciences et actuellement en formation d’enseignant au secondaire II, je suis passionné par la complexité du cerveau et du corps humain ainsi que par la transmission du savoir. Fort de mon parcours varié en tant qu’éducateur, entrepreneur et chef d’équipe, mon objectif est de relier compréhension scientifique, mouvement humain et pédagogie pour favoriser l’apprentissage, la récupération et le développement des capacités humaines.',
@@ -500,7 +516,16 @@
           { name: 'Allemand', level: 'Avancé', pct: 76, color: '#059669' },
           { name: 'Suisse-allemand', level: 'Avancé', pct: 72, color: '#10b981' }
         ],
-        interestTags: ['Tennis', 'Volleyball', 'Hockey', 'Cyclisme', 'Batterie', 'Logic Pro', 'Jeux vidéo', 'Cinéma']
+        interestsList: [
+          { label: 'Tennis', icon: INTEREST_ICONS.tennis },
+          { label: 'Volleyball', icon: INTEREST_ICONS.volleyball },
+          { label: 'Hockey', icon: INTEREST_ICONS.hockey },
+          { label: 'Cyclisme', icon: INTEREST_ICONS.cycling },
+          { label: 'Batterie', icon: INTEREST_ICONS.drums },
+          { label: 'Logic Pro', icon: INTEREST_ICONS.logic },
+          { label: 'Jeux vidéo', icon: INTEREST_ICONS.gaming },
+          { label: 'Cinéma', icon: INTEREST_ICONS.cinema }
+        ]
       },
       en: {
         subtitle: '3D Neural Network — every node is clickable',
@@ -512,8 +537,7 @@
         navReset: 'Reset View',
         navClassic: 'Classic CV View',
         backToBranch: '← Back to branch',
-        classicHeader: 'Printable 2D CV — Romain Bovet',
-        classicPrint: 'Print / PDF',
+        classicHeader: '2D CV — Romain Bovet',
         classicBack: 'Back to 3D View',
         introTitle: 'About',
         intro: 'As a Master graduate in medical biology specializing in neurosciences and currently training in upper secondary education, I am deeply fascinated by the complexity of the brain and body, and dedicated to the transmission of knowledge. With a diverse background as an educator, entrepreneur, and team leader, my goal is to bridge scientific understanding, human movement, and pedagogy to foster learning, recovery, and the development of human capacities.',
@@ -535,7 +559,16 @@
           { name: 'German', level: 'Advanced', pct: 76, color: '#059669' },
           { name: 'Swiss-German', level: 'Advanced', pct: 72, color: '#10b981' }
         ],
-        interestTags: ['Tennis', 'Volleyball', 'Hockey', 'Cycling', 'Drums', 'Logic Pro', 'Video Games', 'Cinema']
+        interestsList: [
+          { label: 'Tennis', icon: INTEREST_ICONS.tennis },
+          { label: 'Volleyball', icon: INTEREST_ICONS.volleyball },
+          { label: 'Hockey', icon: INTEREST_ICONS.hockey },
+          { label: 'Cycling', icon: INTEREST_ICONS.cycling },
+          { label: 'Drums', icon: INTEREST_ICONS.drums },
+          { label: 'Logic Pro', icon: INTEREST_ICONS.logic },
+          { label: 'Video Games', icon: INTEREST_ICONS.gaming },
+          { label: 'Cinema', icon: INTEREST_ICONS.cinema }
+        ]
       },
       de: {
         subtitle: '3D-Neuronennetzwerk — jeder Knoten ist anklickbar',
@@ -547,8 +580,7 @@
         navReset: 'Zurücksetzen',
         navClassic: 'Druckansicht',
         backToBranch: '← Zurück zum Zweig',
-        classicHeader: '2D-Lebenslauf (Druckansicht) — Romain Bovet',
-        classicPrint: 'Drucken / PDF',
+        classicHeader: '2D-Lebenslauf — Romain Bovet',
         classicBack: 'Zurück zur 3D-Ansicht',
         introTitle: 'Über mich',
         intro: 'Als Master-Absolvent in medizinischer Biologie mit Schwerpunkt Neurowissenschaften und derzeit in der Ausbildung für das höhere Lehramt (Sekundarstufe II) fasziniert mich die Komplexität von Gehirn und Körper sowie die Wissensvermittlung. Mit meiner vielfältigen Erfahrung als Pädagoge, Unternehmer und Teamleiter möchte ich wissenschaftliches Verständnis, menschliche Bewegung und Pädagogik verbinden, um Lernen, Regeneration und menschliche Leistungsfähigkeit zu fördern.',
@@ -570,14 +602,23 @@
           { name: 'Deutsch', level: 'Fortgeschritten', pct: 76, color: '#059669' },
           { name: 'Schweizerdeutsch', level: 'Fortgeschritten', pct: 72, color: '#10b981' }
         ],
-        interestTags: ['Tennis', 'Volleyball', 'Eishockey', 'Radfahren', 'Schlagzeug', 'Logic Pro', 'Videospiele', 'Kino']
+        interestsList: [
+          { label: 'Tennis', icon: INTEREST_ICONS.tennis },
+          { label: 'Volleyball', icon: INTEREST_ICONS.volleyball },
+          { label: 'Eishockey', icon: INTEREST_ICONS.hockey },
+          { label: 'Radfahren', icon: INTEREST_ICONS.cycling },
+          { label: 'Schlagzeug', icon: INTEREST_ICONS.drums },
+          { label: 'Logic Pro', icon: INTEREST_ICONS.logic },
+          { label: 'Videospiele', icon: INTEREST_ICONS.gaming },
+          { label: 'Kino', icon: INTEREST_ICONS.cinema }
+        ]
       }
     };
 
     function cardHeader(iconSvg, color, date, location) {
       return `
         <div class="flex flex-wrap items-center gap-2 mb-3">
-          <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0" style="background:${color};">
+          <div class="w-8 h-8 rounded-md flex items-center justify-center text-white shrink-0" style="background:${color};">
             ${iconSvg}
           </div>
           ${date ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${ICONS.calendar}<span>${date}</span></span>` : ''}
@@ -590,30 +631,60 @@
       return `<div class="flex flex-wrap gap-1.5 mt-2.5">${items.map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${bgClass} ${textClass} ${borderClass}">${t}</span>`).join('')}</div>`;
     }
 
+    function interestChips(items) {
+      return `
+        <div class="grid grid-cols-2 gap-1.5 mt-2">
+          ${items.map(it => `
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-orange-50/90 border border-orange-200/80 text-orange-950 text-xs font-semibold">
+              <span class="text-[#d97706] shrink-0">${it.icon}</span>
+              <span class="truncate">${it.label}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function skillCatalog(items, accentColor, borderClass, iconBgClass, textClass) {
+      return `
+        <div class="space-y-2 mt-2.5">
+          ${items.map(item => `
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50/90 border ${borderClass}">
+              <div class="w-6 h-6 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${iconBgClass} ${textClass}" style="border: 1px solid ${accentColor}33;">
+                ${item.icon}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-slate-900 leading-tight">${item.name}</div>
+                <p class="text-[11px] text-slate-600 leading-snug mt-0.5">${item.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     /**
-     * All clickable 3D nodes: Central Brain, 3 Hubs, and every secondary sub-node.
+     * Tous les nœuds 3D cliquables : cerveau central, 3 pôles majeurs, et chaque sous-nœud.
      */
     const NODES = {
-      // === CENTRAL 3D BRAIN ===
       brain: {
         id: 'brain',
         type: 'brain',
         parent: null,
-        color: '#6366f1',
-        badgeBg: 'rgba(99, 102, 241, 0.14)',
-        badgeText: '#4338ca',
+        color: '#4f46e5',
+        badgeBg: 'rgba(79, 70, 229, 0.14)',
+        badgeText: '#3730a3',
         pos: [0, 0, 0],
         radius: 1.55,
         labelOffset: [0, 2.05, 0],
         camOffset: [0, 0.7, 6.2],
         label: { fr: 'Romain Bovet • Profil', en: 'Romain Bovet • Profile', de: 'Romain Bovet • Profil' },
-        badge: { fr: 'Noyau Central • Neurosciences', en: 'Central Core • Neurosciences', de: 'Zentrum • Neurowissenschaften' },
+        badge: { fr: 'Noyau central • Neurosciences', en: 'Central core • Neurosciences', de: 'Zentrum • Neurowissenschaften' },
         title: { fr: 'Romain Bovet', en: 'Romain Bovet', de: 'Romain Bovet' },
         render(lang) {
           const t = UI_TEXT[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm">
-              ${cardHeader(ICONS.user, '#6366f1', t.personal.birth, 'Bienne / Biel')}
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90">
+              ${cardHeader(ICONS.user, '#4f46e5', t.personal.birth, 'Bienne / Biel')}
               <p class="text-xs text-slate-600 leading-relaxed mb-2.5">
                 ${t.personal.addr}<br/>
                 <a href="tel:0788457355" class="font-bold text-[#2563eb] hover:underline">078 845 73 55</a>
@@ -627,13 +698,13 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200/70">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-800 mb-1.5">${t.introTitle}</p>
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/80">
+              <p class="text-[11px] font-bold text-indigo-800 mb-1.5">${t.introTitle}</p>
               <p class="text-xs leading-relaxed text-slate-700 italic">« ${t.intro} »</p>
             </div>
 
-            <div class="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-[#2563eb] mb-3">${t.languages}</p>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90">
+              <p class="text-[11px] font-bold text-[#2563eb] mb-3">${t.languages}</p>
               <div class="space-y-2.5">
                 ${t.langList.map(l => `
                   <div>
@@ -649,15 +720,15 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-[#d97706] mb-1">${t.interests}</p>
-              ${chips(t.interestTags, 'bg-orange-50', 'text-orange-900', 'border-orange-200/80')}
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90">
+              <p class="text-[11px] font-bold text-[#d97706] mb-1">${t.interests}</p>
+              ${interestChips(t.interestsList)}
             </div>
           `;
         }
       },
 
-      // === BRANCH 1: EDUCATION (BLUE) ===
+      // === BRANCHE 1 : ÉDUCATION (#2563eb) ===
       edu_hub: {
         id: 'edu_hub',
         type: 'hub',
@@ -667,7 +738,6 @@
         badgeText: '#1d4ed8',
         pos: [-4.7, 2.5, 0.6],
         radius: 0.68,
-        shape: 'octa',
         labelOffset: [0, 1.15, 0],
         camOffset: [1.5, 0.8, 7.6],
         label: { fr: 'Éducation', en: 'Education', de: 'Ausbildung' },
@@ -686,7 +756,7 @@
               ${items.map(id => {
                 const n = NODES[id];
                 return `
-                  <button type="button" onclick="focusNode('${id}')" class="w-full text-left p-3.5 rounded-2xl bg-white/90 hover:bg-blue-50/70 border border-slate-200/80 hover:border-blue-300 shadow-sm transition group">
+                  <button type="button" onclick="focusNode('${id}')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-blue-50/70 border border-slate-200/90 hover:border-blue-300 transition group">
                     <span class="absolute -left-[7px] w-3 h-3 rounded-full bg-[#2563eb] ring-4 ring-blue-100 mt-1"></span>
                     <div class="flex items-center justify-between gap-2 mb-0.5">
                       <span class="font-bold text-slate-800 text-xs group-hover:text-[#2563eb]">${n.shortTitle[lang]}</span>
@@ -709,33 +779,40 @@
         badgeText: '#0369a1',
         pos: [-6.9, 3.8, 1.4],
         radius: 0.44,
-        shape: 'octa',
         labelOffset: [0, 0.78, 0],
         camOffset: [1.0, 0.5, 4.8],
         shortTitle: { fr: 'HEP-BEJUNE • Biologie', en: 'HEP-BEJUNE • Biology', de: 'HEP-BEJUNE • Biologie' },
         dateBadge: { fr: 'Sept 2026 – Actuel', en: 'Sept 2026 – Now', de: 'Sept 2026 – Heute' },
-        subtitle: { fr: 'Enseignement secondaire II — Gymnase de Bienne', en: 'Upper Secondary Level — Gymnase de Bienne', de: 'Höheres Lehramt Sek II — Gymnasium Biel' },
-        label: { fr: 'HEP-BEJUNE (2026–)', en: 'HEP-BEJUNE (2026–)', de: 'HEP-BEJUNE (2026–)' },
+        subtitle: { fr: 'Gymnase de Bienne • Enseignement secondaire II', en: 'Gymnase de Bienne • Upper Secondary', de: 'Gymnasium Biel • Sekundarstufe II' },
+        label: { fr: 'Master (MAS) HEP (2026–)', en: 'Master (MAS) HEP (2026–)', de: 'Master (MAS) HEP (2026–)' },
         badge: { fr: 'Éducation • En cours', en: 'Education • Ongoing', de: 'Ausbildung • Laufend' },
-        title: { fr: 'Formation d’enseignant (Secondaire II) — Biologie', en: 'Teacher Education, Upper Secondary Level — Biology', de: 'Lehrerausbildung (Sekundarstufe II) — Biologie' },
+        title: {
+          fr: 'Master (MAS) HEP-BEJUNE — Enseignement secondaire II (Biologie)',
+          en: 'Master (MAS) HEP-BEJUNE — Upper Secondary Teaching (Biology)',
+          de: 'Master (MAS) HEP-BEJUNE — Sekundarstufe II (Biologie)'
+        },
         render(lang) {
-          const pts = {
-            fr: ['Formation pédagogique pour l’enseignement de la biologie au niveau secondaire II.', 'Stage pratique d’enseignement en cours au Gymnase de Bienne.'],
-            en: ['Pedagogical training to teach biology at the upper secondary level.', 'Ongoing teaching placement at Gymnase de Bienne.'],
-            de: ['Pädagogische Ausbildung für den Biologieunterricht auf Sekundarstufe II.', 'Laufendes Unterrichtspraktikum am Gymnasium Biel/Bienne.']
-          }[lang];
-          const tags = {
-            fr: ['Pédagogie', 'Biologie', 'Secondaire II', 'Transmission'],
-            en: ['Pedagogy', 'Biology', 'Upper Secondary', 'Education'],
-            de: ['Pädagogik', 'Biologie', 'Sekundarstufe II', 'Wissensvermittlung']
+          const modules = {
+            fr: [
+              { name: 'Didactique de la biologie', desc: 'Conception de séquences expérimentales, démarches d’investigation et évaluations (Biologie • Sec. II).', icon: ICONS.flask },
+              { name: 'Sciences de l’éducation', desc: 'Psychologie de l’apprentissage, différenciation pédagogique, évaluation et gestion de classe.', icon: ICONS.brain },
+              { name: 'Stage au Gymnase de Bienne', desc: 'Pratique d’enseignement encadrée au niveau secondaire II (préparation de cours, régulation, mémoire).', icon: ICONS.grad }
+            ],
+            en: [
+              { name: 'Biology Didactics', desc: 'Designing lab sequences, inquiry-based lessons, and assessments (Biology • Upper Secondary).', icon: ICONS.flask },
+              { name: 'Educational Sciences', desc: 'Learning psychology, differentiation, assessment, and classroom management.', icon: ICONS.brain },
+              { name: 'Placement at Gymnase de Bienne', desc: 'Supervised teaching practice at the upper secondary level (lesson planning, mentoring, thesis).', icon: ICONS.grad }
+            ],
+            de: [
+              { name: 'Biologiedidaktik', desc: 'Planung von Experimenten, forschendem Lernen und Leistungsnachweisen (Biologie • Sek. II).', icon: ICONS.flask },
+              { name: 'Bildungswissenschaften', desc: 'Lernpsychologie, Differenzierung, Beurteilung und Klassenführung.', icon: ICONS.brain },
+              { name: 'Praktikum am Gymnasium Biel', desc: 'Begleitetes Unterrichten auf Sekundarstufe II (Unterrichtsplanung, Begleitung, Diplomarbeit).', icon: ICONS.grad }
+            ]
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-sky-200/80 shadow-sm">
+            <div class="p-4 rounded-2xl bg-white border border-sky-200/80">
               ${cardHeader(ICONS.grad, '#0ea5e9', this.dateBadge[lang], 'HEP-BEJUNE • Gymnase de Bienne')}
-              <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
-                ${pts.map(p => `<li class="flex gap-2"><span class="text-[#0ea5e9] font-bold">▸</span><span>${p}</span></li>`).join('')}
-              </ul>
-              ${chips(tags, 'bg-sky-50', 'text-sky-900', 'border-sky-200')}
+              ${skillCatalog(modules, '#0ea5e9', 'border-sky-200/70', 'bg-sky-50', 'text-sky-700')}
             </div>
           `;
         }
@@ -749,7 +826,6 @@
         badgeText: '#1d4ed8',
         pos: [-6.8, 1.9, -0.9],
         radius: 0.44,
-        shape: 'octa',
         labelOffset: [0, 0.78, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Master UniL • Neurosciences', en: 'MSc UniL • Neurosciences', de: 'Master UniL • Neurowissenschaften' },
@@ -759,30 +835,27 @@
         badge: { fr: 'Éducation • Master', en: 'Education • Master', de: 'Ausbildung • Master' },
         title: { fr: 'Master of Science in Medical Biology (Neurosciences)', en: 'Master of Science in Medical Biology (Neurosciences)', de: 'Master of Science in Medical Biology (Neurowissenschaften)' },
         render(lang) {
-          const pre = {
-            fr: ['Pré-Master', 'Cartographie EEG à l’état de repos chez des primates non humains.'],
-            en: ['Pre-Master', 'Resting-state EEG mapping in non-human primates.'],
-            de: ['Pre-Master', 'Resting-State-EEG-Kartierung bei nicht-menschlichen Primaten.']
-          }[lang];
-          const mas = {
-            fr: ['Mémoire de Master', 'Étude fMRI de la plasticité cérébrale après thérapie intensive visant à restaurer la mémoire de travail.'],
-            en: ['Master Thesis', 'fMRI study of plasticity after intensive therapy to restore working memory.'],
-            de: ['Masterarbeit', 'fMRT-Studie zur Plastizität nach intensiver Therapie zur Wiederherstellung des Arbeitsgedächtnisses.']
+          const steps = {
+            fr: [
+              { name: 'Pré-Master • Cartographie EEG', desc: 'Analyse de l’activité EEG à l’état de repos chez des primates non humains.', icon: ICONS.chart },
+              { name: 'Mémoire • Plasticité en fMRI', desc: 'Étude de la réorganisation cérébrale après thérapie intensive de la mémoire de travail.', icon: ICONS.brain },
+              { name: 'Outils associés', desc: 'Cartool, SPM12, statistiques neuro-imagerie et interprétation fonctionnelle.', icon: ICONS.flask }
+            ],
+            en: [
+              { name: 'Pre-Master • EEG Mapping', desc: 'Resting-state EEG topography analysis in non-human primates.', icon: ICONS.chart },
+              { name: 'Thesis • fMRI Plasticity', desc: 'Brain reorganization after intensive working-memory therapy.', icon: ICONS.brain },
+              { name: 'Core Methods', desc: 'Cartool, SPM12, neuroimaging statistics, and functional interpretation.', icon: ICONS.flask }
+            ],
+            de: [
+              { name: 'Pre-Master • EEG-Kartierung', desc: 'Analyse der Resting-State-EEG-Topografie bei nicht-menschlichen Primaten.', icon: ICONS.chart },
+              { name: 'Masterarbeit • fMRT-Plastizität', desc: 'Hirnreorganisation nach intensiver Arbeitsgedächtnis-Therapie.', icon: ICONS.brain },
+              { name: 'Methoden', desc: 'Cartool, SPM12, Bildgebungsstatistik und funktionelle Auswertung.', icon: ICONS.flask }
+            ]
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-blue-200/80 shadow-sm">
+            <div class="p-4 rounded-2xl bg-white border border-blue-200/80">
               ${cardHeader(ICONS.brain, '#2563eb', this.dateBadge[lang], 'UniL, Lausanne')}
-              <div class="space-y-2.5 text-xs text-slate-700">
-                <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-100">
-                  <strong class="block text-[#1d4ed8] mb-0.5">${pre[0]}</strong>
-                  <span>${pre[1]}</span>
-                </div>
-                <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-100">
-                  <strong class="block text-[#1d4ed8] mb-0.5">${mas[0]}</strong>
-                  <span>${mas[1]}</span>
-                </div>
-              </div>
-              ${chips(['EEG', 'fMRI', 'Neuroplasticity', 'Working Memory', 'Cartool'], 'bg-blue-50', 'text-blue-900', 'border-blue-200')}
+              ${skillCatalog(steps, '#2563eb', 'border-blue-200/70', 'bg-blue-50', 'text-blue-700')}
             </div>
           `;
         }
@@ -796,7 +869,6 @@
         badgeText: '#1d4ed8',
         pos: [-4.9, 4.4, -0.8],
         radius: 0.4,
-        shape: 'sphere',
         labelOffset: [0, 0.74, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Bachelor UniL • Biologie', en: 'BSc UniL • Biology', de: 'Bachelor UniL • Biologie' },
@@ -806,22 +878,33 @@
         badge: { fr: 'Éducation • Bachelor', en: 'Education • Bachelor', de: 'Ausbildung • Bachelor' },
         title: { fr: 'Bachelor of Science in Biology', en: 'Bachelor of Science in Biology', de: 'Bachelor of Science in Biology' },
         render(lang) {
-          const desc = {
-            fr: 'Socle scientifique complet en biologie cellulaire, moléculaire, physiologie et méthodologie de laboratoire.',
-            en: 'Comprehensive scientific foundation in cellular and molecular biology, physiology, and laboratory methodology.',
-            de: 'Umfassende wissenschaftliche Grundlagen in Zell- und Molekularbiologie, Physiologie und Labormethodik.'
+          const pillars = {
+            fr: [
+              { name: 'Biologie cellulaire & moléculaire', desc: 'Mécanismes du vivant, génétique et régulation de l’expression.', icon: ICONS.brain },
+              { name: 'Physiologie intégrative', desc: 'Fonctionnement des systèmes organiques et homéostasie.', icon: ICONS.user },
+              { name: 'Pratique de laboratoire', desc: 'PCR, ELISA, protocoles expérimentaux et analyse statistique de base.', icon: ICONS.flask }
+            ],
+            en: [
+              { name: 'Cellular & Molecular Biology', desc: 'Core cellular mechanisms, genetics, and gene regulation.', icon: ICONS.brain },
+              { name: 'Integrative Physiology', desc: 'Organ-system function, signaling, and homeostasis.', icon: ICONS.user },
+              { name: 'Lab Methodology', desc: 'PCR, ELISA, experimental protocols, and foundational statistics.', icon: ICONS.flask }
+            ],
+            de: [
+              { name: 'Zell- & Molekularbiologie', desc: 'Zelluläre Mechanismen, Genetik und Genregulation.', icon: ICONS.brain },
+              { name: 'Integrative Physiologie', desc: 'Funktion von Organsystemen, Signalwege und Homöostase.', icon: ICONS.user },
+              { name: 'Labormethodik', desc: 'PCR, ELISA, Versuchsprotokolle und statistische Grundlagen.', icon: ICONS.flask }
+            ]
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-blue-200/80 shadow-sm">
+            <div class="p-4 rounded-2xl bg-white border border-blue-200/80">
               ${cardHeader(ICONS.grad, '#3b82f6', this.dateBadge[lang], 'UniL, Lausanne')}
-              <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
-              ${chips(['Biology', 'PCR', 'ELISA', 'Statistics', 'Lab'], 'bg-blue-50', 'text-blue-900', 'border-blue-200')}
+              ${skillCatalog(pillars, '#3b82f6', 'border-blue-200/70', 'bg-blue-50', 'text-blue-700')}
             </div>
           `;
         }
       },
 
-      // === BRANCH 2: WORK EXPERIENCE (AMBER / ORANGE) ===
+      // === BRANCHE 2 : EXPÉRIENCES (#d97706) ===
       exp_hub: {
         id: 'exp_hub',
         type: 'hub',
@@ -831,7 +914,6 @@
         badgeText: '#92400e',
         pos: [4.8, 0.2, 0.4],
         radius: 0.68,
-        shape: 'dodeca',
         labelOffset: [0, 1.15, 0],
         camOffset: [1.5, 0.8, 8.2],
         label: { fr: 'Expériences', en: 'Experience', de: 'Berufserfahrung' },
@@ -850,7 +932,7 @@
               ${items.map(id => {
                 const n = NODES[id];
                 return `
-                  <button type="button" onclick="focusNode('${id}')" class="w-full text-left p-3 rounded-2xl bg-white/90 hover:bg-amber-50/70 border border-slate-200/80 hover:border-amber-300 shadow-sm transition group">
+                  <button type="button" onclick="focusNode('${id}')" class="w-full text-left p-3 rounded-2xl bg-white hover:bg-amber-50/70 border border-slate-200/90 hover:border-amber-300 transition group">
                     <span class="absolute -left-[7px] w-3 h-3 rounded-full bg-[#d97706] ring-4 ring-amber-100 mt-1"></span>
                     <div class="flex items-center justify-between gap-2 mb-0.5">
                       <span class="font-bold text-slate-800 text-xs group-hover:text-[#b45309]">${n.shortTitle[lang]}</span>
@@ -864,6 +946,58 @@
           `;
         }
       },
+      exp_now: {
+        id: 'exp_now',
+        type: 'sub',
+        parent: 'exp_hub',
+        color: '#f59e0b',
+        badgeBg: 'rgba(245, 158, 11, 0.16)',
+        badgeText: '#92400e',
+        pos: [6.7, 3.8, 0.1],
+        radius: 0.4,
+        labelOffset: [0, 0.74, 0],
+        camOffset: [1.0, 0.4, 4.8],
+        shortTitle: { fr: 'Enseignant remplaçant', en: 'Substitute Teacher', de: 'Stellvertretender Lehrer' },
+        dateBadge: { fr: 'Avr 2026 – Actuel', en: 'Apr 2026 – Now', de: 'Apr 2026 – Heute' },
+        subtitle: { fr: 'École Secondaire des Platanes & Châtelet, Bienne', en: 'École Secondaire des Platanes & Châtelet, Bienne', de: 'Sekundarschule Platanes & Châtelet, Biel' },
+        label: { fr: 'Enseignant remplaçant (2026–)', en: 'Substitute Teacher (2026–)', de: 'Lehrperson (2026–)' },
+        badge: { fr: 'Pédagogie • En cours', en: 'Education • Ongoing', de: 'Pädagogik • Laufend' },
+        title: { fr: 'Enseignant remplaçant — Bienne', en: 'Substitute Teacher — Bienne', de: 'Stellvertretender Lehrer — Biel/Bienne' },
+        render(lang) {
+          const desc = {
+            fr: 'Enseignement au niveau secondaire à Bienne : gestion de classe, transmission active et adaptation pédagogique.',
+            en: 'Secondary-level teaching in Bienne: classroom management, active teaching, and pedagogical adaptation.',
+            de: 'Unterricht auf Sekundarstufe in Biel/Bienne: Klassenführung und pädagogische Anpassung.'
+          }[lang];
+          const subjTitle = {
+            fr: 'Matières principalement enseignées',
+            en: 'Main subjects taught',
+            de: 'Hauptunterrichtsfächer'
+          }[lang];
+          const subjects = {
+            fr: ['Sciences naturelles', 'Mathématiques', 'Anglais', 'Sport'],
+            en: ['Natural Sciences', 'Mathematics', 'English', 'Sport'],
+            de: ['Naturwissenschaften', 'Mathematik', 'Englisch', 'Sport']
+          }[lang];
+          return `
+            <div class="p-4 rounded-2xl bg-white border border-amber-200/80 space-y-3">
+              ${cardHeader(ICONS.grad, '#f59e0b', this.dateBadge[lang], 'Platanes & Châtelet, Bienne')}
+              <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
+              <div>
+                <p class="text-[11px] font-bold text-[#92400e] mb-1.5">${subjTitle}</p>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  ${subjects.map((s, i) => `
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-amber-50/80 border border-amber-200/70 font-semibold text-amber-950">
+                      <span class="w-5 h-5 rounded bg-amber-500 text-white flex items-center justify-center text-[10px] shrink-0">${['🌿','∑','EN','🏃'][i]}</span>
+                      <span class="truncate">${s}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
       exp_posture: {
         id: 'exp_posture',
         type: 'sub',
@@ -873,30 +1007,196 @@
         badgeText: '#9a3412',
         pos: [7.0, 2.2, 1.3],
         radius: 0.42,
-        shape: 'box',
         labelOffset: [0, 0.78, 0],
         camOffset: [1.0, 0.5, 4.8],
-        shortTitle: { fr: 'CEO & Owner • Posture SARL', en: 'CEO & Owner • Posture SARL', de: 'CEO & Inhaber • Posture SARL' },
+        shortTitle: { fr: 'Directeur & Propriétaire • Posture SARL', en: 'CEO & Owner • Posture SARL', de: 'CEO & Inhaber • Posture SARL' },
         dateBadge: { fr: 'Mar 2023 – Jan 2026', en: 'Mar 2023 – Jan 2026', de: 'Mär 2023 – Jan 2026' },
         subtitle: { fr: 'Aurum Fitness — Lausanne, Bienne, Genève', en: 'Aurum Fitness — Lausanne, Bienne, Geneva', de: 'Aurum Fitness — Lausanne, Biel, Genf' },
-        label: { fr: 'Posture SARL (CEO)', en: 'Posture SARL (CEO)', de: 'Posture SARL (CEO)' },
+        label: { fr: 'Posture SARL (Directeur)', en: 'Posture SARL (CEO)', de: 'Posture SARL (CEO)' },
         badge: { fr: 'Entrepreneuriat', en: 'Entrepreneurship', de: 'Unternehmertum' },
-        title: { fr: 'CEO & Owner — Posture SARL', en: 'CEO & Owner — Posture SARL', de: 'CEO & Inhaber — Posture SARL' },
+        title: { fr: 'Directeur & Propriétaire — Posture SARL', en: 'CEO & Owner — Posture SARL', de: 'CEO & Inhaber — Posture SARL' },
         render(lang) {
+          const aurumHeader = `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950 text-white">
+              <div class="flex items-center gap-2.5">
+                <svg width="36" height="36" viewBox="0 0 100 100" fill="none" aria-label="AURUM logo">
+                  <rect width="100" height="100" rx="14" fill="#24f7e2"/>
+                  <path d="M44 13 A38 38 0 1 0 62 14.5 L55 30 A21 21 0 1 1 36 33 L44 13 Z" fill="#2d2d2d"/>
+                </svg>
+                <div>
+                  <div class="text-sm font-black tracking-[0.22em] leading-none">AURUM</div>
+                  <div class="text-[10px] text-[#24f7e2] mt-1 font-medium">Lausanne • Bienne • Genève</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-1 rounded bg-[#24f7e2]/15 text-[#24f7e2] border border-[#24f7e2]/30">6 min / sem.</span>
+            </div>
+          `;
           const desc = {
-            fr: 'Direction générale et gestion de Posture SARL au sein du réseau Aurum Fitness sur trois sites romands.',
-            en: 'General management and ownership of Posture SARL within the Aurum Fitness network across three locations.',
-            de: 'Geschäftsführung und Leitung von Posture SARL innerhalb des Aurum-Fitness-Netzwerks an drei Standorten.'
+            fr: 'Direction générale et gestion de <strong>Posture SARL</strong> au sein du réseau <strong>AURUM Training</strong> sur trois studios romands. L’entraînement repose sur un protocole <strong>HIT (High Intensity Training)</strong> de 6 exercices polyarticulaires effectués en 6 minutes effectives par semaine sur des machines isocinétiques à double charge (pousser + tirer) et biofeedback en temps réel.',
+            en: 'General management and ownership of <strong>Posture SARL</strong> within the <strong>AURUM Training</strong> network across three studios. The method pairs a 6-minute weekly <strong>HIT protocol</strong> with isokinetic dual-loading machines (push + pull) and real-time biofeedback.',
+            de: 'Geschäftsführung und Leitung von <strong>Posture SARL</strong> im <strong>AURUM Training</strong> Netzwerk an drei Standorten. Das Protokoll kombiniert ein 6-minütiges wöchentliches <strong>HIT-Training</strong> mit isokinetischen Maschinen (Drücken + Ziehen) und Echtzeit-Biofeedback.'
+          }[lang];
+          const aurumConcept = {
+            title: {
+              fr: 'Concept d’entraînement de force AURUM',
+              en: 'AURUM Strength Training Concept',
+              de: 'AURUM Krafttrainingskonzept'
+            }[lang],
+            points: {
+              fr: [
+                '<strong>Stimulus maximal en temps court :</strong> 6 mouvements polyarticulaires (poussée et tirage) menés jusqu’à l’épuisement musculaire momentané, sous résistance accommodante (la machine adapte la charge à la force instantanée).',
+                '<strong>Signal neuro-métabolique :</strong> le recrutement progressif des unités motrices et la tension continue déclenchent l’adaptation musculaire et osseuse sans l’usure articulaire des charges libres lourdes.',
+                '<strong>Récupération & périodisation :</strong> une séance hebdomadaire laisse le temps à la synthèse protéique, à la surcompensation et à la régénération du système nerveux.',
+                '<strong>Mesure objective :</strong> suivi de la symétrie bilatérale, de la décroissance de force au fil des 60 secondes et de la composition corporelle.'
+              ],
+              en: [
+                '<strong>Maximal stimulus in minimal time:</strong> 6 compound push/pull movements taken to momentary muscular failure under accommodating resistance that matches instantaneous force.',
+                '<strong>Neuro-metabolic signaling:</strong> progressive motor-unit recruitment and continuous tension drive muscular and bone adaptation without the joint wear of heavy free weights.',
+                '<strong>Recovery & dosing:</strong> once-weekly sessions preserve time for protein synthesis, supercompensation, and nervous-system recovery.',
+                '<strong>Objective tracking:</strong> monitoring bilateral symmetry, 60-second force fatigue curves, and body composition trends.'
+              ],
+              de: [
+                '<strong>Maximaler Reiz in kurzer Zeit:</strong> 6 Grundübungen (Drücken & Ziehen) bis zur momentanen Erschöpfung mit akkommodierendem Widerstand, der sich der aktuellen Kraft anpasst.',
+                '<strong>Neuro-metabolischer Impuls:</strong> progressive Rekrutierung motorischer Einheiten und Dauerspannung fördern Anpassungen ohne Gelenkbelastung klassischer Maximalgewichte.',
+                '<strong>Regeneration & Dosierung:</strong> wöchentliche Einheiten schaffen Raum für Proteinsynthese, Superkompensation und Erholung des Nervensystems.',
+                '<strong>Objektive Kontrolle:</strong> Auswertung von Seitenbalance, 60-Sekunden-Ermüdungskurve und Körperzusammensetzung.'
+              ]
+            }[lang]
+          };
+          const treeSchema = `
+            <div class="p-3 rounded-xl bg-[#020912] text-white border border-slate-800">
+              <div class="flex items-center justify-between mb-1.5">
+                <p class="text-[10px] font-bold text-[#24f7e2]">${lang === 'fr' ? 'Biofeedback isocinétique — le « Sapin de Force »' : lang === 'de' ? 'Isokinetisches Biofeedback — der «Kraftbaum»' : 'Isokinetic Biofeedback — “Force Tree”'}</p>
+                <span class="text-[9px] text-slate-400">60 s / exercice</span>
+              </div>
+              <svg viewBox="0 0 280 208" class="w-full h-auto" aria-label="Graphique Sapin de Force AURUM">
+                <rect width="280" height="208" fill="#020912"/>
+
+                <!-- En-tête : 51% Left / BALANCED / 49% Right -->
+                <text x="88" y="20" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">51%</text>
+                <text x="88" y="30" text-anchor="middle" fill="#64748b" font-size="7.5">Left</text>
+                <text x="140" y="22" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700" letter-spacing="0.8">BALANCED</text>
+                <text x="192" y="20" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">49%</text>
+                <text x="192" y="30" text-anchor="middle" fill="#64748b" font-size="7.5">Right</text>
+
+                <!-- Lignes de grille horizontales (0s à 60s) -->
+                <g stroke="#0e2235" stroke-width="0.8">
+                  <line x1="34" y1="44" x2="236" y2="44"/>
+                  <line x1="34" y1="69" x2="236" y2="69"/>
+                  <line x1="34" y1="94" x2="236" y2="94"/>
+                  <line x1="34" y1="119" x2="236" y2="119"/>
+                  <line x1="34" y1="144" x2="236" y2="144"/>
+                  <line x1="34" y1="169" x2="236" y2="169"/>
+                  <line x1="34" y1="194" x2="236" y2="194"/>
+                </g>
+
+                <!-- Libellés temps à gauche -->
+                <g fill="#475569" font-size="7" text-anchor="end">
+                  <text x="29" y="46">60s</text>
+                  <text x="29" y="71">50s</text>
+                  <text x="29" y="96">40s</text>
+                  <text x="29" y="121">30s</text>
+                  <text x="29" y="146">20s</text>
+                  <text x="29" y="171">10s</text>
+                  <text x="29" y="196">0s</text>
+                </g>
+
+                <!-- Zone cible "Arbre de Noël" (Gauche) -->
+                <path d="M138 194 L92 194 L86 184 L89 174 L95 162 L92 150 L98 138 L94 126 L100 112 L96 98 L102 82 L106 66 L104 52 L110 44 L138 44 Z" fill="#0c2a33" opacity="0.95"/>
+                <!-- Zone cible "Arbre de Noël" (Droite) -->
+                <path d="M142 194 L188 194 L194 182 L190 170 L185 158 L188 144 L182 132 L186 118 L180 104 L184 90 L178 76 L175 62 L177 50 L171 44 L142 44 Z" fill="#0c2a33" opacity="0.95"/>
+
+                <!-- Axe central vertical -->
+                <line x1="140" y1="44" x2="140" y2="194" stroke="#020912" stroke-width="2"/>
+
+                <!-- Courbe de force blanche (Gauche) -->
+                <path d="M116 194 L112 186 L108 178 L115 170 L107 162 L116 154 L111 144 L118 134 L114 124 L122 114 L117 104 L112 94 L119 84 L114 74 L121 64 L116 54 L124 44"
+                      fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+                <!-- Courbe de force blanche (Droite) -->
+                <path d="M164 194 L167 186 L172 178 L165 170 L171 162 L163 154 L168 144 L161 134 L166 124 L158 114 L163 104 L167 94 L160 84 L165 74 L159 64 L164 54 L157 44"
+                      fill="none" stroke="#f8fafc" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+                <!-- Marqueurs latéraux dorés (droite) -->
+                <g fill="#f59e0b" font-size="6.5">
+                  <circle cx="248" cy="56" r="1.8"/><text x="242" y="58" text-anchor="end" fill="#64748b">~90%</text>
+                  <circle cx="248" cy="84" r="1.8"/><text x="242" y="86" text-anchor="end" fill="#64748b">~75%</text>
+                  <circle cx="248" cy="112" r="1.8"/><text x="242" y="114" text-anchor="end" fill="#64748b">~60%</text>
+                  <circle cx="248" cy="140" r="1.8"/><text x="242" y="142" text-anchor="end" fill="#64748b">~45%</text>
+                  <circle cx="248" cy="168" r="1.8"/><text x="242" y="170" text-anchor="end" fill="#64748b">~30%</text>
+                </g>
+
+                <!-- Légende bas -->
+                <circle cx="94" cy="203" r="2" fill="#f8fafc"/>
+                <text x="99" y="205" fill="#94a3b8" font-size="6.5">${lang === 'fr' ? 'Exercice réalisé' : lang === 'de' ? 'Letzte Einheit' : 'Last session'}</text>
+                <rect x="156" y="200.5" width="6" height="4.5" fill="#0c2a33" stroke="#64748b" stroke-width="0.6"/>
+                <text x="165" y="205" fill="#94a3b8" font-size="6.5">${lang === 'fr' ? 'Moy. 4 dernières fois' : lang === 'de' ? 'Ø letzte 4 Einheiten' : 'Avg. last 4 sessions'}</text>
+              </svg>
+            </div>
+          `;
+          const stats = `
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-lg bg-orange-50 border border-orange-200/80">
+                <div class="text-xs font-extrabold text-orange-950">6 min</div>
+                <div class="text-[10px] text-orange-800">${lang === 'fr' ? 'effort / sem.' : 'effort / wk'}</div>
+              </div>
+              <div class="p-2 rounded-lg bg-orange-50 border border-orange-200/80">
+                <div class="text-xs font-extrabold text-orange-950">2×</div>
+                <div class="text-[10px] text-orange-800">${lang === 'fr' ? 'charge double' : 'dual load'}</div>
+              </div>
+              <div class="p-2 rounded-lg bg-orange-50 border border-orange-200/80">
+                <div class="text-xs font-extrabold text-orange-950">1:1</div>
+                <div class="text-[10px] text-orange-800">${lang === 'fr' ? 'privé & InBody' : 'private + InBody'}</div>
+              </div>
+            </div>
+          `;
+          const mediaTitle = {
+            fr: 'RTS — Forum des Idées',
+            en: 'RTS — Forum des Idées',
+            de: 'RTS — Forum des Idées'
+          }[lang];
+          const mediaDesc = {
+            fr: '« Un entraînement de fitness complet en 6 minutes »',
+            en: '“A complete fitness workout in 6 minutes”',
+            de: '«Ein komplettes Fitnesstraining in 6 Minuten»'
+          }[lang];
+          const mediaBtn = {
+            fr: 'Regarder la vidéo sur RTS Play ↗',
+            en: 'Watch on RTS Play ↗',
+            de: 'Auf RTS Play ansehen ↗'
           }[lang];
           const tags = {
-            fr: ['Leadership', 'Stratégie', 'Gestion d’équipe', 'Coaching'],
-            en: ['Leadership', 'Strategy', 'Team Management', 'Coaching'],
-            de: ['Führung', 'Strategie', 'Teamleitung', 'Coaching']
+            fr: ['Leadership', 'Stratégie', 'Multi-sites (3)', 'Biofeedback', 'Gestion d’équipe'],
+            en: ['Leadership', 'Strategy', 'Multi-site (3)', 'Biofeedback', 'Team Management'],
+            de: ['Führung', 'Strategie', '3 Standorte', 'Biofeedback', 'Teamleitung']
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-orange-200/80 shadow-sm">
-              ${cardHeader(ICONS.briefcase, '#ea580c', this.dateBadge[lang], 'Lausanne, Bienne, Geneva')}
+            <div class="p-4 rounded-2xl bg-white border border-orange-200/80 space-y-3">
+              ${cardHeader(ICONS.briefcase, '#ea580c', this.dateBadge[lang], 'Lausanne • Bienne • Genève')}
+              ${aurumHeader}
               <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
+              <div class="p-3 rounded-xl bg-orange-50/60 border border-orange-200/70 space-y-2">
+                <p class="text-[11px] font-bold text-orange-950">${aurumConcept.title}</p>
+                <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                  ${aurumConcept.points.map(p => `<li class="flex gap-2"><span class="text-[#ea580c] font-bold">▸</span><span>${p}</span></li>`).join('')}
+                </ul>
+              </div>
+              ${treeSchema}
+              <a
+                href="https://www.rts.ch/play/tv/forum/video/forum-des-idees-un-entrainement-de-fitness-complet-en-6-minutes?urn=urn:rts:video:14265494"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 p-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition group"
+              >
+                <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold leading-tight">${mediaTitle}</div>
+                  <div class="text-[11px] text-slate-300 leading-snug mt-0.5">${mediaDesc}</div>
+                  <div class="text-[11px] font-semibold text-orange-300 mt-1 group-hover:underline">${mediaBtn}</div>
+                </div>
+              </a>
               ${chips(tags, 'bg-orange-50', 'text-orange-900', 'border-orange-200')}
             </div>
           `;
@@ -911,26 +1211,54 @@
         badgeText: '#92400e',
         pos: [7.6, 0.8, -0.8],
         radius: 0.36,
-        shape: 'box',
         labelOffset: [0, 0.72, 0],
         camOffset: [1.0, 0.4, 4.8],
-        shortTitle: { fr: 'Personal Trainer', en: 'Personal Trainer', de: 'Personal Trainer' },
+        shortTitle: { fr: 'Coach sportif', en: 'Personal Trainer', de: 'Personal Trainer' },
         dateBadge: { fr: 'Jan 2022 – Mar 2023', en: 'Jan 2022 – Mar 2023', de: 'Jan 2022 – Mär 2023' },
         subtitle: { fr: 'Aurum Fitness, Sutz', en: 'Aurum Fitness, Sutz', de: 'Aurum Fitness, Sutz' },
-        label: { fr: 'Personal Trainer', en: 'Personal Trainer', de: 'Personal Trainer' },
+        label: { fr: 'Coach sportif', en: 'Personal Trainer', de: 'Personal Trainer' },
         badge: { fr: 'Coaching & Sport', en: 'Coaching & Sport', de: 'Coaching & Sport' },
-        title: { fr: 'Personal Trainer — Aurum Fitness', en: 'Personal Trainer — Aurum Fitness', de: 'Personal Trainer — Aurum Fitness' },
+        title: { fr: 'Coach sportif — Aurum Fitness', en: 'Personal Trainer — Aurum Fitness', de: 'Personal Trainer — Aurum Fitness' },
         render(lang) {
-          const desc = {
-            fr: 'Accompagnement personnalisé et optimisation des capacités physiques et posturales des clients.',
-            en: 'Personalized coaching focused on optimizing physical and postural capacities.',
-            de: 'Individuelles Training und Optimierung der körperlichen und posturalen Leistungsfähigkeit.'
+          const aurumBadge = `
+            <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-900 text-white mb-2">
+              <svg width="28" height="28" viewBox="0 0 100 100" fill="none" aria-label="AURUM logo" class="shrink-0">
+                <rect width="100" height="100" rx="14" fill="#24f7e2"/>
+                <path d="M44 13 A38 38 0 1 0 62 14.5 L55 30 A21 21 0 1 1 36 33 L44 13 Z" fill="#2d2d2d"/>
+              </svg>
+              <div class="text-xs"><span class="font-bold tracking-wider">AURUM</span> <span class="text-[#24f7e2]">• Sutz (BE)</span></div>
+            </div>
+          `;
+          const bullets = {
+            fr: [
+              'Coaching 1:1 en privé sur les 6 exercices polyarticulaires AURUM (presse jambes, tirage, développé, etc.).',
+              'Analyses corporelles et suivi régulier des progrès grâce au biofeedback isocinétique.',
+              'Adaptation posturale et sécurisation du mouvement pour des profils variés (santé, reprise, performance).'
+            ],
+            en: [
+              'Private 1:1 coaching across the 6 AURUM compound exercises with real-time biofeedback.',
+              'Body composition tracking and objective strength progression analysis.',
+              'Postural adaptation and safe movement guidance for diverse client profiles.'
+            ],
+            de: [
+              'Privates 1:1-Coaching an den 6 AURUM-Grundübungen mit Echtzeit-Biofeedback.',
+              'Regelmässige Körperanalysen und objektive Kraftfortschrittskontrolle.',
+              'Posturale Anpassung und sichere Bewegungsführung für verschiedene Zielgruppen.'
+            ]
+          }[lang];
+          const tags = {
+            fr: ['Coaching 1:1', 'Biomécanique', 'Biofeedback', 'Posture'],
+            en: ['1:1 Coaching', 'Biomechanics', 'Biofeedback', 'Posture'],
+            de: ['1:1-Coaching', 'Biomechanik', 'Biofeedback', 'Haltung']
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-amber-200/80 shadow-sm">
+            <div class="p-4 rounded-2xl bg-white border border-amber-200/80 space-y-2.5">
               ${cardHeader(ICONS.briefcase, '#f59e0b', this.dateBadge[lang], 'Aurum Fitness, Sutz')}
-              <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
-              ${chips(['Training', 'Biomechanics', 'Coaching'], 'bg-amber-50', 'text-amber-900', 'border-amber-200')}
+              ${aurumBadge}
+              <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                ${bullets.map(b => `<li class="flex gap-2"><span class="text-[#d97706] font-bold">▸</span><span>${b}</span></li>`).join('')}
+              </ul>
+              ${chips(tags, 'bg-amber-50', 'text-amber-900', 'border-amber-200')}
             </div>
           `;
         }
@@ -944,59 +1272,124 @@
         badgeText: '#92400e',
         pos: [7.4, -0.8, 1.4],
         radius: 0.42,
-        shape: 'dodeca',
         labelOffset: [0, 0.78, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Projet VR • Human Motion Dynamics', en: 'VR Project • Human Motion Dynamics', de: 'VR-Projekt • Human Motion Dynamics' },
         dateBadge: { fr: 'Juil 2020 – Actuel', en: 'July 2020 – Now', de: 'Juli 2020 – Heute' },
-        subtitle: { fr: 'Motor Preferences by ActionTypes® (CH / FR)', en: 'Motor Preferences by ActionTypes® (CH / FR)', de: 'Motor Preferences by ActionTypes® (CH / FR)' },
-        label: { fr: 'VR Project (2020–)', en: 'VR Project (2020–)', de: 'VR-Projekt (2020–)' },
+        subtitle: { fr: 'Consultant scientifique & Responsable de projet', en: 'Scientific Consultant & Project Lead', de: 'Wissenschaftlicher Berater & Projektleiter' },
+        label: { fr: 'Projet VR (2020–)', en: 'VR Project (2020–)', de: 'VR-Projekt (2020–)' },
         badge: { fr: 'Innovation & VR', en: 'Innovation & VR', de: 'Innovation & VR' },
-        title: { fr: 'VR Project — Human Motion Dynamics', en: 'VR Project — Human Motion Dynamics', de: 'VR-Projekt — Human Motion Dynamics' },
+        title: { fr: 'Projet VR — Human Motion Dynamics', en: 'VR Project — Human Motion Dynamics', de: 'VR-Projekt — Human Motion Dynamics' },
         render(lang) {
-          const desc = {
-            fr: 'Collaboration scientifique et terrain autour des préférences motrices (ActionTypes®) appliquées à la réalité virtuelle (Lausanne, Morges, Diesse / Paris, Bordeaux).',
-            en: 'Scientific and field collaboration on motor preferences (ActionTypes®) applied to virtual reality across Switzerland and France.',
-            de: 'Wissenschaftliche und praktische Mitarbeit an motorischen Präferenzen (ActionTypes®) in der virtuellen Realität (CH / FR).'
+          const roleLabel = {
+            fr: 'Consultant scientifique & Responsable du projet',
+            en: 'Scientific Consultant & Project Lead',
+            de: 'Wissenschaftlicher Berater & Projektleiter'
           }[lang];
-          return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-amber-200/80 shadow-sm">
-              ${cardHeader(ICONS.briefcase, '#d97706', this.dateBadge[lang], 'CH (VD/BE) • FR (Paris/Bordeaux)')}
-              <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
-              ${chips(['VR', 'ActionTypes®', 'Motor Preferences', 'CH / FR'], 'bg-amber-50', 'text-amber-900', 'border-amber-200')}
+          const atLogo = `
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-amber-500 text-slate-950">
+              <div class="w-10 h-10 rounded-lg bg-slate-950 text-amber-400 flex items-center justify-center font-black text-xs tracking-tight shrink-0">at|VR</div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm leading-tight">ActionTypes® • VR</div>
+                <div class="text-[11px] font-semibold text-slate-900/85">${roleLabel}</div>
+              </div>
             </div>
           `;
-        }
-      },
-      exp_now: {
-        id: 'exp_now',
-        type: 'sub',
-        parent: 'exp_hub',
-        color: '#f59e0b',
-        badgeBg: 'rgba(245, 158, 11, 0.16)',
-        badgeText: '#92400e',
-        pos: [6.7, 3.8, 0.1],
-        radius: 0.4,
-        shape: 'dodeca',
-        labelOffset: [0, 0.74, 0],
-        camOffset: [1.0, 0.4, 4.8],
-        shortTitle: { fr: 'Substitute Teacher', en: 'Substitute Teacher', de: 'Substitute Teacher' },
-        dateBadge: { fr: 'Avr 2026 – Actuel', en: 'Apr 2026 – Now', de: 'Apr 2026 – Heute' },
-        subtitle: { fr: 'École Secondaire des Platanes & Châtelet, Bienne', en: 'École Secondaire des Platanes & Châtelet, Bienne', de: 'Sekundarschule Platanes & Châtelet, Biel' },
-        label: { fr: 'Substitute Teacher (2026–)', en: 'Substitute Teacher (2026–)', de: 'Substitute Teacher (2026–)' },
-        badge: { fr: 'Pédagogie • En cours', en: 'Education • Ongoing', de: 'Pädagogik • Laufend' },
-        title: { fr: 'Substitute Teacher — Bienne', en: 'Substitute Teacher — Bienne', de: 'Substitute Teacher — Biel/Bienne' },
-        render(lang) {
-          const desc = {
-            fr: 'Enseignement au niveau secondaire à Bienne : gestion de classe et adaptation pédagogique.',
-            en: 'Secondary-level teaching in Bienne: classroom management and pedagogical adaptation.',
-            de: 'Unterricht auf Sekundarstufe in Biel/Bienne: Klassenführung und pädagogische Anpassung.'
+          const aboutTitle = {
+            fr: 'C’est quoi l’approche ActionTypes® ?',
+            en: 'What is the ActionTypes® approach?',
+            de: 'Was ist der ActionTypes®-Ansatz?'
+          }[lang];
+          const about = {
+            fr: 'Une approche des <strong>préférences motrices et cognitives</strong> : chaque individu possède une organisation neuro-motrice naturelle (équilibre, coordination, prise d’information et prise de décision). En les respectant, on optimise le mouvement, la performance et la prévention des blessures.',
+            en: 'A framework for <strong>motor and cognitive preferences</strong>: every person has a natural neuro-motor organization (balance, coordination, perception, and decision-making). Aligning training with it boosts performance and reduces injury risk.',
+            de: 'Ein Ansatz für <strong>motorische und kognitive Präferenzen</strong>: Jeder Mensch besitzt eine natürliche neuro-motorische Organisation (Gleichgewicht, Koordination, Wahrnehmung, Entscheidung).'
+          }[lang];
+          const motorDetails = {
+            title: {
+              fr: 'Ce que révèlent les préférences motrices',
+              en: 'What motor preferences capture',
+              de: 'Was motorische Präferenzen abbilden'
+            }[lang],
+            points: {
+              fr: [
+                '<strong>Stratégies d’appui et d’équilibre :</strong> stabilisation préférentielle (avant-pied, talon, asymétrie) qui conditionne la transmission des forces.',
+                '<strong>Coordination & tempo :</strong> organisation spontanée entre segments proximaux et distaux, vitesse d’exécution et gestion de l’inertie.',
+                '<strong>Prise d’information & décision :</strong> orientation visuelle, anticipation spatiale et réactivité face à la contrainte.',
+                '<strong>Application VR & coaching :</strong> calibrer les consignes, l’ergonomie et les environnements virtuels pour réduire la charge cognitive parasite et accélérer l’apprentissage moteur.'
+              ],
+              en: [
+                '<strong>Support & balance strategies:</strong> preferred stabilization patterns (forefoot, heel, asymmetries) that shape force transfer.',
+                '<strong>Coordination & timing:</strong> spontaneous coupling between proximal and distal segments, movement tempo, and inertia control.',
+                '<strong>Perception & decision-making:</strong> visual anchoring, spatial anticipation, and responsiveness under constraints.',
+                '<strong>VR & coaching value:</strong> tailoring cues, ergonomics, and virtual environments to cut extraneous cognitive load and speed up motor learning.'
+              ],
+              de: [
+                '<strong>Stütz- & Gleichgewichtsstrategien:</strong> bevorzugte Stabilisationsmuster (Vorlauf, Ferse, Asymmetrien) für die Kraftübertragung.',
+                '<strong>Koordination & Tempo:</strong> spontane Kopplung proximaler und distaler Segmente, Bewegungsrhythmus und Trägheitskontrolle.',
+                '<strong>Wahrnehmung & Entscheidung:</strong> Blickführung, räumliche Antizipation und Anpassung unter Belastung.',
+                '<strong>Nutzen in VR & Coaching:</strong> gezielte Instruktion, Ergonomie und virtuelle Settings zur Entlastung der kognitiven Kapazität und schnellerem Lernen.'
+              ]
+            }[lang]
+          };
+          const schema = `
+            <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
+              <p class="text-[10px] font-bold text-[#92400e] mb-2 text-center">${lang === 'fr' ? 'Schéma simplifié : les 4 pôles ActionTypes®' : lang === 'de' ? 'Vereinfachtes Schema: 4 ActionTypes®-Achsen' : 'Simplified diagram: 4 ActionTypes® axes'}</p>
+              <svg viewBox="0 0 320 128" class="w-full h-auto" aria-hidden="true">
+                <line x1="160" y1="18" x2="160" y2="110" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="28" y1="64" x2="292" y2="64" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <circle cx="160" cy="64" r="24" fill="#0f172a"/>
+                <text x="160" y="61" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">PROFIL</text>
+                <text x="160" y="72" text-anchor="middle" fill="#ffffff" font-size="8">MOTEUR</text>
+                <rect x="86" y="4" width="148" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="160" y="18" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="700">${lang === 'fr' ? 'Anatomie & Chaînes musculaires' : 'Anatomy & Muscle Chains'}</text>
+                <rect x="86" y="102" width="148" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="160" y="116" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="700">${lang === 'fr' ? 'Équilibre & Proprioception' : 'Balance & Proprioception'}</text>
+                <rect x="4" y="51" width="98" height="26" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+                <text x="53" y="67" text-anchor="middle" fill="#7c2d12" font-size="9" font-weight="700">${lang === 'fr' ? 'Coordination' : 'Coordination'}</text>
+                <rect x="218" y="51" width="98" height="26" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+                <text x="267" y="67" text-anchor="middle" fill="#7c2d12" font-size="9" font-weight="700">${lang === 'fr' ? 'Cognition & VR' : 'Cognition & VR'}</text>
+              </svg>
+            </div>
+          `;
+          const bullets = {
+            fr: [
+              'Pilotage scientifique et coordination du projet entre la Suisse (Lausanne, Morges, Diesse) et la France (Paris, Bordeaux).',
+              'Évaluation et entraînement des préférences motrices en réalité virtuelle (casque VR, trackers et dynamomètre).'
+            ],
+            en: [
+              'Scientific direction and project coordination across Switzerland (Lausanne, Morges, Diesse) and France (Paris, Bordeaux).',
+              'Assessment and training of motor preferences in virtual reality (VR headset, trackers, dynamometer).'
+            ],
+            de: [
+              'Wissenschaftliche Leitung und Projektkoordination zwischen der Schweiz (Lausanne, Morges, Diesse) und Frankreich (Paris, Bordeaux).',
+              'Erfassung und Training motorischer Präferenzen in virtueller Realität (VR-Headset, Tracker, Dynamometer).'
+            ]
+          }[lang];
+          const tags = {
+            fr: ['Consultant scientifique', 'Responsable projet', 'ActionTypes®', 'Réalité virtuelle', 'CH / FR'],
+            en: ['Scientific Consultant', 'Project Lead', 'ActionTypes®', 'VR', 'CH / FR'],
+            de: ['Wissenschaftlicher Berater', 'Projektleiter', 'ActionTypes®', 'VR', 'CH / FR']
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-amber-200/80 shadow-sm">
-              ${cardHeader(ICONS.grad, '#f59e0b', this.dateBadge[lang], 'Platanes & Châtelet, Bienne')}
-              <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
-              ${chips(['Teaching', 'Bienne', 'Secondary'], 'bg-amber-50', 'text-amber-900', 'border-amber-200')}
+            <div class="p-4 rounded-2xl bg-white border border-amber-200/80 space-y-3">
+              ${cardHeader(ICONS.briefcase, '#d97706', this.dateBadge[lang], 'CH (VD/BE) • FR (Paris/Bordeaux)')}
+              ${atLogo}
+              <div>
+                <p class="text-[11px] font-bold text-[#92400e] mb-1">${aboutTitle}</p>
+                <p class="text-xs text-slate-700 leading-relaxed">${about}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-200/80 space-y-1.5">
+                <p class="text-[11px] font-bold text-[#92400e]">${motorDetails.title}</p>
+                <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                  ${motorDetails.points.map(p => `<li class="flex gap-2"><span class="text-[#d97706] font-bold">▸</span><span>${p}</span></li>`).join('')}
+                </ul>
+              </div>
+              ${schema}
+              <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
+                ${bullets.map(b => `<li class="flex gap-2"><span class="text-[#d97706] font-bold">▸</span><span>${b}</span></li>`).join('')}
+              </ul>
+              ${chips(tags, 'bg-amber-50', 'text-amber-900', 'border-amber-200')}
             </div>
           `;
         }
@@ -1010,7 +1403,6 @@
         badgeText: '#92400e',
         pos: [6.4, -2.1, -0.9],
         radius: 0.38,
-        shape: 'dodeca',
         labelOffset: [0, 0.72, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Enseignant remplaçant', en: 'Substitute Teacher', de: 'Stellvertretender Lehrer' },
@@ -1025,11 +1417,31 @@
             en: 'Secondary-level substitute teaching in Bienne, classroom management, and pedagogical adaptation.',
             de: 'Unterrichtsstellvertretungen auf Sekundarstufe in Biel/Bienne, Klassenführung und pädagogische Anpassung.'
           }[lang];
+          const subjTitle = {
+            fr: 'Matières principalement enseignées',
+            en: 'Main subjects taught',
+            de: 'Hauptunterrichtsfächer'
+          }[lang];
+          const subjects = {
+            fr: ['Sciences naturelles', 'Mathématiques', 'Anglais', 'Sport'],
+            en: ['Natural Sciences', 'Mathematics', 'English', 'Sport'],
+            de: ['Naturwissenschaften', 'Mathematik', 'Englisch', 'Sport']
+          }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-amber-200/80 shadow-sm">
+            <div class="p-4 rounded-2xl bg-white border border-amber-200/80 space-y-3">
               ${cardHeader(ICONS.grad, '#f59e0b', this.dateBadge[lang], 'École Secondaire de la Suze / FiBiS')}
               <p class="text-xs text-slate-700 leading-relaxed">${desc}</p>
-              ${chips(['Teaching', 'Bienne', 'Secondary'], 'bg-amber-50', 'text-amber-900', 'border-amber-200')}
+              <div>
+                <p class="text-[11px] font-bold text-[#92400e] mb-1.5">${subjTitle}</p>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  ${subjects.map((s, i) => `
+                    <div class="flex items-center gap-2 p-2 rounded-lg bg-amber-50/80 border border-amber-200/70 font-semibold text-amber-950">
+                      <span class="w-5 h-5 rounded bg-amber-500 text-white flex items-center justify-center text-[10px] shrink-0">${['🌿','∑','EN','🏃'][i]}</span>
+                      <span class="truncate">${s}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           `;
         }
@@ -1043,7 +1455,6 @@
         badgeText: '#9a3412',
         pos: [5.4, 2.5, -1.2],
         radius: 0.38,
-        shape: 'box',
         labelOffset: [0, 0.72, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Sous-officier sanitaire (Corona 20)', en: 'Sub-officer, Sanitary Troops (Corona 20)', de: 'Unteroffizier Sanität (Corona 20)' },
@@ -1053,18 +1464,80 @@
         badge: { fr: 'Crise & Logistique', en: 'Crisis & Logistics', de: 'Krise & Logistik' },
         title: { fr: 'Sous-officier — Troupes sanitaires (Corona 20)', en: 'Sub-officer — Sanitary Troops (Corona 20)', de: 'Unteroffizier — Sanitätstruppen (Corona 20)' },
         render(lang) {
+          const armyBanner = `
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-red-600 text-white">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded bg-white text-red-600 flex items-center justify-center font-black text-xl leading-none shrink-0">+</div>
+                <div>
+                  <div class="text-xs font-extrabold leading-tight">Bataillon Hôpital 2</div>
+                  <div class="text-[11px] text-red-100">Engagement Corona 20 • Suisse romande</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg font-black leading-none">17</div>
+                <div class="text-[9px] uppercase tracking-wider text-red-100">${lang === 'fr' ? 'Ambulances' : lang === 'de' ? 'Ambulanzen' : 'Ambulances'}</div>
+              </div>
+            </div>
+          `;
+          const protocolSchema = `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/90">
+              <p class="text-[10px] font-bold text-slate-700 mb-2 text-center">${lang === 'fr' ? 'Protocole Covid — Transfert interhospitalier' : lang === 'de' ? 'Covid-Protokoll — Interspitaltransport' : 'Covid Protocol — Interhospital Transfer'}</p>
+              <svg viewBox="0 0 320 68" class="w-full h-auto" aria-hidden="true">
+                <rect x="2" y="10" width="70" height="44" rx="6" fill="#ffedd5" stroke="#ea580c"/>
+                <text x="37" y="29" text-anchor="middle" fill="#9a3412" font-size="9" font-weight="700">1. ${lang === 'fr' ? 'Tyvek' : 'Tyvek'}</text>
+                <text x="37" y="42" text-anchor="middle" fill="#7c2d12" font-size="7.5">${lang === 'fr' ? 'Habillage EPI' : 'PPE Donning'}</text>
+                <path d="M74 32h9" stroke="#64748b" stroke-width="1.5"/>
+                <polygon points="81,28 87,32 81,36" fill="#64748b"/>
+
+                <rect x="88" y="10" width="70" height="44" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+                <text x="123" y="29" text-anchor="middle" fill="#991b1b" font-size="9" font-weight="700">2. ${lang === 'fr' ? 'Transfert' : 'Transfer'}</text>
+                <text x="123" y="42" text-anchor="middle" fill="#7f1d1d" font-size="7.5">${lang === 'fr' ? 'Patient Covid+' : 'Covid+ Patient'}</text>
+                <path d="M160 32h9" stroke="#64748b" stroke-width="1.5"/>
+                <polygon points="167,28 173,32 167,36" fill="#64748b"/>
+
+                <rect x="174" y="10" width="70" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="209" y="29" text-anchor="middle" fill="#075985" font-size="9" font-weight="700">3. ${lang === 'fr' ? 'Retrait' : 'Doffing'}</text>
+                <text x="209" y="42" text-anchor="middle" fill="#0c4a6e" font-size="7.5">${lang === 'fr' ? 'Désinfection' : 'Disinfection'}</text>
+                <path d="M246 32h9" stroke="#64748b" stroke-width="1.5"/>
+                <polygon points="253,28 259,32 253,36" fill="#64748b"/>
+
+                <rect x="260" y="10" width="58" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="289" y="29" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="700">4. ${lang === 'fr' ? 'Prêt' : 'Ready'}</text>
+                <text x="289" y="42" text-anchor="middle" fill="#14532d" font-size="7.5">${lang === 'fr' ? 'Rétablis.' : 'Restored'}</text>
+              </svg>
+            </div>
+          `;
           const pts = {
-            fr: ['Mise en place de consignes adaptées au Covid pour les transferts interhospitaliers de patients positifs.', 'Gestion de la disponibilité des ambulances et encadrement des soldats.'],
-            en: ['Covid-adapted instructions set-up for interhospital transfers of positive patients.', 'Ambulance availability coordination and soldiers morale/management.'],
-            de: ['Umsetzung Covid-angepasster Weisungen für Interspitaltransporte positiver Patienten.', 'Verfügbarkeit der Ambulanzen und Betreuung/Führung der Soldaten.']
+            fr: [
+              'Création d’une procédure complète pour les militaires d’engagement effectuant des transferts interhospitaliers de patients Covid+ (mise en place et retrait de la tenue Tyvek, désinfection, rétablissement).',
+              'Communication directe avec les instances civiles et pilotage de la flotte d’environ <strong>17 ambulances militaires</strong> du bataillon : aperçu constant du matériel disponible, remise en état, préparation à l’engagement et suivi de l’état fonctionnel général des véhicules.',
+              'Par la suite, <strong>instruction</strong> de ce même protocole Covid aux compagnies rattachées au BatHop 2.'
+            ],
+            en: [
+              'Co-created a complete procedure for interhospital transfers of Covid+ patients (Tyvek PPE donning/doffing, disinfection, and restoration).',
+              'Direct communication with civilian authorities and management of the battalion’s fleet of ~<strong>17 military ambulances</strong>: real-time tracking of available equipment, restoration, deployment readiness, and general vehicle maintenance.',
+              'Subsequently delivered <strong>instruction</strong> on these same Covid protocols to companies attached to BatHop 2.'
+            ],
+            de: [
+              'Mitarbeit an der Erstellung eines vollständigen Verfahrens für Interspitaltransporte von Covid+-Patienten (An- und Ablegen des Tyvek-Anzugs, Desinfektion, Wiederherstellung).',
+              'Direkte Kommunikation mit zivilen Stellen und Verwaltung der rund <strong>17 Militärambulanzen</strong> des Bataillons (Materialbestand, Einsatzbereitschaft, technischer Zustand).',
+              'Anschliessende <strong>Instruktion</strong> derselben Covid-Protokolle an die dem Spit Bat 2 unterstellten Kompanien.'
+            ]
+          }[lang];
+          const tags = {
+            fr: ['Protocole Covid / Tyvek', '17 Ambulances', 'Logistique & Flotte', 'Instruction BatHop 2'],
+            en: ['Covid / Tyvek Protocol', '17 Ambulances', 'Fleet Logistics', 'BatHop 2 Instruction'],
+            de: ['Covid / Tyvek-Protokoll', '17 Ambulanzen', 'Flottenlogistik', 'Instruktion Spit Bat 2']
           }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-orange-200/80 shadow-sm">
+            <div class="p-4 rounded-2xl bg-white border border-orange-200/80 space-y-3">
               ${cardHeader(ICONS.briefcase, '#ea580c', this.dateBadge[lang], 'Bataillon Hôpital 2, Suisse romande')}
-              <ul class="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                ${pts.map(p => `<li>▸ ${p}</li>`).join('')}
+              ${armyBanner}
+              ${protocolSchema}
+              <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                ${pts.map(p => `<li class="flex gap-2"><span class="text-[#ea580c] font-bold">▸</span><span>${p}</span></li>`).join('')}
               </ul>
-              ${chips(['Logistics', 'Leadership', 'Crisis Management'], 'bg-orange-50', 'text-orange-900', 'border-orange-200')}
+              ${chips(tags, 'bg-orange-50', 'text-orange-900', 'border-orange-200')}
             </div>
           `;
         }
@@ -1078,28 +1551,27 @@
         badgeText: '#92400e',
         pos: [4.8, -2.5, 1.3],
         radius: 0.38,
-        shape: 'box',
         labelOffset: [0, 0.72, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Sécurité & Parcours initial (2011–2017)', en: 'Security & Early Roles (2011–2017)', de: 'Sicherheit & Frühe Stationen (2011–2017)' },
         dateBadge: { fr: '2011 – 2017', en: '2011 – 2017', de: '2011 – 2017' },
-        subtitle: { fr: 'Securitas, CHUV, Armée, Enseignement', en: 'Securitas, CHUV, Army, Teaching', de: 'Securitas, CHUV, Armee, Schule' },
-        label: { fr: 'Parcours (2011–17)', en: 'Early Roles (2011–17)', de: 'Stationen (2011–17)' },
+        subtitle: { fr: 'Securitas, Marché-Neuf, Schlössli, Armée, CHUV', en: 'Securitas, Marché-Neuf, Schlössli, Army, CHUV', de: 'Securitas, Marché-Neuf, Schlössli, Armee, CHUV' },
+        label: { fr: 'Parcours initial (2011–17)', en: 'Early Roles (2011–17)', de: 'Stationen (2011–17)' },
         badge: { fr: 'Expériences', en: 'Experience', de: 'Erfahrungen' },
-        title: { fr: 'Sécurité & Expériences initiales (2011–2017)', en: 'Security & Early Experience (2011–2017)', de: 'Sicherheit & Frühe Stationen (2011–2017)' },
+        title: { fr: 'Sécurité & Parcours initial (2011–2017)', en: 'Security & Early Experience (2011–2017)', de: 'Sicherheit & Frühe Stationen (2011–2017)' },
         render(lang) {
           const rows = [
-            { title: 'Securitas AG, Lausanne', date: 'Jan 2013 – Jun 2017', desc: { fr: 'Agent de sécurité.', en: 'Security Agent.', de: 'Sicherheitsangestellter.' }[lang] },
-            { title: 'Marché-Neuf / Plaenke, Bienne', date: 'Aug 2013', desc: { fr: 'Enseignant remplaçant.', en: 'Substitute Teacher.', de: 'Stellvertretender Lehrer.' }[lang] },
-            { title: 'Schlössli, Pieterlen', date: 'May 2013', desc: { fr: 'Stage d’aide-soignant.', en: 'Auxiliary Nurse internship.', de: 'Praktikum als Pflegehelfer.' }[lang] },
-            { title: lang === 'fr' ? 'Armée suisse, Airolo' : lang === 'en' ? 'Swiss Army, Airolo' : 'Schweizer Armee, Airolo', date: 'Dec 2012 – Jul 2013', desc: { fr: 'École de sous-officiers (Troupes sanitaires) — Formation de chef d’équipe.', en: 'Sub-officer School (Sanitary troops) — Formation as a team manager.', de: 'Unteroffiziersschule (Sanitätstruppen) — Ausbildung als Teamleiter.' }[lang] },
-            { title: 'CHUV, Lausanne', date: 'Apr 2011', desc: { fr: 'Stage de travail de maturité (Immunologie & Allergie) : auto-anticorps dans le Lupus Érythémateux Disséminé.', en: 'Maturity work internship (Lab of Immunology & Allergy): auto-antibodies for Disseminated Lupus Erythematosus.', de: 'Maturitätsarbeit-Praktikum (Labor für Immunologie und Allergie): Auto-Antikörper bei Lupus Erythematodes.' }[lang] }
+            { title: 'Securitas AG, Lausanne', date: lang === 'fr' ? 'Jan 2013 – Juin 2017' : 'Jan 2013 – Jun 2017', desc: { fr: 'Agent de sécurité.', en: 'Security Agent.', de: 'Sicherheitsangestellter.' }[lang] },
+            { title: 'Marché-Neuf / Plaenke, Bienne', date: lang === 'fr' ? 'Août 2013' : 'Aug 2013', desc: { fr: 'Enseignant remplaçant.', en: 'Substitute Teacher.', de: 'Stellvertretender Lehrer.' }[lang] },
+            { title: 'Schlössli, Pieterlen', date: lang === 'fr' ? 'Mai 2013' : 'May 2013', desc: { fr: 'Stage d’aide-soignant.', en: 'Auxiliary Nurse internship.', de: 'Praktikum als Pflegehelfer.' }[lang] },
+            { title: lang === 'fr' ? 'Armée suisse, Airolo' : lang === 'en' ? 'Swiss Army, Airolo' : 'Schweizer Armee, Airolo', date: lang === 'fr' ? 'Déc 2012 – Juil 2013' : 'Dec 2012 – Jul 2013', desc: { fr: 'École de sous-officiers (Troupes sanitaires) — Formation de chef d’équipe.', en: 'Sub-officer School (Sanitary troops) — Formation as a team manager.', de: 'Unteroffiziersschule (Sanitätstruppen) — Ausbildung als Teamleiter.' }[lang] },
+            { title: 'CHUV, Lausanne', date: lang === 'fr' ? 'Avr 2011' : 'Apr 2011', desc: { fr: 'Stage de travail de maturité (Immunologie & Allergie) : auto-anticorps dans le Lupus Érythémateux Disséminé.', en: 'Maturity work internship (Lab of Immunology & Allergy): auto-antibodies for Disseminated Lupus Erythematosus.', de: 'Maturitätsarbeit-Praktikum (Labor für Immunologie und Allergie): Auto-Antikörper bei Lupus Erythematodes.' }[lang] }
           ];
-          return `<div class="space-y-2.5 text-xs">${rows.map(r => `<div class="p-3 rounded-xl bg-white/90 border border-slate-200/80"><strong class="text-slate-800">${r.title}</strong> <span class="text-slate-500">(${r.date})</span><br/>${r.desc}</div>`).join('')}</div>`;
+          return `<div class="space-y-2.5 text-xs">${rows.map(r => `<div class="p-3 rounded-md bg-white border border-slate-200/90"><strong class="text-slate-800">${r.title}</strong> <span class="text-slate-500">(${r.date})</span><br/>${r.desc}</div>`).join('')}</div>`;
         }
       },
 
-      // === BRANCH 3: SKILLS (EMERALD / TEAL) ===
+      // === BRANCHE 3 : COMPÉTENCES (#059669) ===
       skill_hub: {
         id: 'skill_hub',
         type: 'hub',
@@ -1109,7 +1581,6 @@
         badgeText: '#065f46',
         pos: [-4.2, -2.7, -0.4],
         radius: 0.68,
-        shape: 'ico',
         labelOffset: [0, 1.15, 0],
         camOffset: [1.5, 0.6, 7.6],
         label: { fr: 'Compétences', en: 'Skills', de: 'Kompetenzen' },
@@ -1128,7 +1599,7 @@
               ${items.map(id => {
                 const n = NODES[id];
                 return `
-                  <button type="button" onclick="focusNode('${id}')" class="w-full text-left p-3.5 rounded-2xl bg-white/90 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-300 shadow-sm transition">
+                  <button type="button" onclick="focusNode('${id}')" class="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-emerald-50/70 border border-slate-200/90 hover:border-emerald-300 transition">
                     <div class="flex items-center justify-between gap-2 mb-1">
                       <span class="font-bold text-slate-800 text-xs">${n.shortTitle[lang]}</span>
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#065f46]">${n.countLabel[lang]}</span>
@@ -1150,20 +1621,52 @@
         badgeText: '#065f46',
         pos: [-6.5, -2.1, 1.2],
         radius: 0.42,
-        shape: 'ico',
         labelOffset: [0, 0.78, 0],
         camOffset: [1.0, 0.4, 4.8],
         shortTitle: { fr: 'Neuro & Imagerie', en: 'Neuro & Imaging', de: 'Neuro & Bildgebung' },
         countLabel: { fr: '8 outils', en: '8 tools', de: '8 Tools' },
-        subtitle: { fr: 'MRI/fMRI, EEG, Cartool, SPM12, MITK…', en: 'MRI/fMRI, EEG, Cartool, SPM12, MITK…', de: 'MRI/fMRI, EEG, Cartool, SPM12, MITK…' },
+        subtitle: { fr: 'MRI/fMRI, EEG, Cartool, MITK, Xjview, SPM12, MRIcron, ImageJ', en: 'MRI/fMRI, EEG, Cartool, MITK, Xjview, SPM12, MRIcron, ImageJ', de: 'MRI/fMRI, EEG, Cartool, MITK, Xjview, SPM12, MRIcron, ImageJ' },
         label: { fr: 'Neuro & Imagerie', en: 'Neuro & Imaging', de: 'Neuro & Bildgebung' },
         badge: { fr: 'Compétences • Imagerie', en: 'Skills • Imaging', de: 'Kompetenzen • Bildgebung' },
         title: { fr: 'Neurosciences & Imagerie', en: 'Neurosciences & Imaging', de: 'Neurowissenschaften & Bildgebung' },
-        render() {
+        render(lang) {
+          const cat = { fr: 'Neuro & Imagerie', en: 'Neuro & Imaging', de: 'Neuro & Bildgebung' }[lang];
+          const entries = {
+            fr: [
+              { name: 'MRI / fMRI', desc: 'Imagerie anatomique et fonctionnelle pour observer la structure et l’activation cérébrale.', icon: ICONS.brain },
+              { name: 'EEG', desc: 'Mesure de l’activité électrique corticale à haute résolution temporelle.', icon: ICONS.chart },
+              { name: 'Cartool', desc: 'Analyse spatio-temporelle de l’EEG (cartes de potentiel, micro-états, sources).', icon: ICONS.brain },
+              { name: 'MITK', desc: 'Visualisation et segmentation d’images médicales 3D/4D.', icon: ICONS.flask },
+              { name: 'Xjview', desc: 'Exploration rapide des clusters statistiques et régions anatomiques en fMRI.', icon: ICONS.chart },
+              { name: 'SPM12', desc: 'Prétraitement, recalage et modélisation statistique de données IRM/fMRI.', icon: ICONS.chart },
+              { name: 'MRIcron', desc: 'Affichage de coupes cérébrales et création de masques/ROI (NIfTI).', icon: ICONS.brain },
+              { name: 'ImageJ', desc: 'Mesure, filtrage et quantification d’images scientifiques et microscopiques.', icon: ICONS.flask }
+            ],
+            en: [
+              { name: 'MRI / fMRI', desc: 'Structural and functional imaging to map brain anatomy and task/resting activations.', icon: ICONS.brain },
+              { name: 'EEG', desc: 'Recording cortical electrical dynamics with millisecond temporal resolution.', icon: ICONS.chart },
+              { name: 'Cartool', desc: 'Spatiotemporal EEG analysis including topographies, microstates, and source estimation.', icon: ICONS.brain },
+              { name: 'MITK', desc: 'Interactive 3D/4D medical image visualization and segmentation.', icon: ICONS.flask },
+              { name: 'Xjview', desc: 'Inspection of statistical fMRI clusters and anatomical labels.', icon: ICONS.chart },
+              { name: 'SPM12', desc: 'Preprocessing, spatial normalization, and statistical modeling for MRI/fMRI.', icon: ICONS.chart },
+              { name: 'MRIcron', desc: 'Viewing brain slices and building NIfTI masks or regions of interest.', icon: ICONS.brain },
+              { name: 'ImageJ', desc: 'Quantitative image processing, measurements, and microscopy analysis.', icon: ICONS.flask }
+            ],
+            de: [
+              { name: 'MRI / fMRI', desc: 'Strukturelle und funktionelle Bildgebung zur Darstellung von Hirnaktivität.', icon: ICONS.brain },
+              { name: 'EEG', desc: 'Erfassung kortikaler elektrischer Aktivität mit hoher zeitlicher Auflösung.', icon: ICONS.chart },
+              { name: 'Cartool', desc: 'Raum-zeitliche EEG-Analyse (Topografien, Mikrozustände, Quellenlokalisation).', icon: ICONS.brain },
+              { name: 'MITK', desc: 'Visualisierung und Segmentierung medizinischer 3D-/4D-Bilddaten.', icon: ICONS.flask },
+              { name: 'Xjview', desc: 'Auswertung statistischer fMRT-Cluster und anatomischer Regionen.', icon: ICONS.chart },
+              { name: 'SPM12', desc: 'Vorverarbeitung, Normalisierung und statistische Modellierung von MRT/fMRT-Daten.', icon: ICONS.chart },
+              { name: 'MRIcron', desc: 'Darstellung von Hirnschnitten sowie Erstellung von NIfTI-Masken/ROIs.', icon: ICONS.brain },
+              { name: 'ImageJ', desc: 'Quantitative Bildanalyse, Vermessung und Mikroskopie-Auswertung.', icon: ICONS.flask }
+            ]
+          }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-emerald-200/80 shadow-sm">
-              ${cardHeader(ICONS.brain, '#10b981', 'Neuro & Imaging', '')}
-              ${chips(['MRI/fMRI', 'EEG', 'Cartool EEG analysis', 'MITK', 'Xjview', 'SPM12', 'MRIcron', 'ImageJ'], 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200')}
+            <div class="p-4 rounded-2xl bg-white border border-emerald-200/80">
+              ${cardHeader(ICONS.brain, '#10b981', cat, '')}
+              ${skillCatalog(entries, '#10b981', 'border-emerald-200/70', 'bg-emerald-50', 'text-emerald-700')}
             </div>
           `;
         }
@@ -1177,20 +1680,46 @@
         badgeText: '#065f46',
         pos: [-6.1, -4.1, -1.0],
         radius: 0.4,
-        shape: 'ico',
         labelOffset: [0, 0.74, 0],
         camOffset: [1.0, 0.4, 4.8],
-        shortTitle: { fr: 'Biologie & Laboratoire', en: 'Biology & Lab', de: 'Biologie & Labor' },
-        countLabel: { fr: '6 techniques', en: '6 methods', de: '6 Methoden' },
-        subtitle: { fr: 'PCR, SDS-PAGE, Immunofluorescence, ELISA, FACS…', en: 'PCR, SDS-PAGE, Immunofluorescence, ELISA, FACS…', de: 'PCR, SDS-PAGE, Immunfluoreszenz, ELISA, FACS…' },
+        shortTitle: { fr: 'Biologie & Labo', en: 'Biology & Lab', de: 'Biologie & Labor' },
+        countLabel: { fr: '6 méthodes', en: '6 methods', de: '6 Methoden' },
+        subtitle: { fr: 'PCR, extraction & séquençage ADN, SDS-PAGE, Immunofluorescence, ELISA, FACS', en: 'PCR, DNA extraction & sequencing, SDS-PAGE, Immunofluorescence, ELISA, FACS', de: 'PCR, DNA-Extraktion & Sequenzierung, SDS-PAGE, Immunfluoreszenz, ELISA, FACS' },
         label: { fr: 'Biologie & Labo', en: 'Biology & Lab', de: 'Biologie & Labor' },
         badge: { fr: 'Compétences • Labo', en: 'Skills • Lab', de: 'Kompetenzen • Labor' },
         title: { fr: 'Biologie & Techniques de laboratoire', en: 'Biology & Lab Techniques', de: 'Biologie & Labortechniken' },
-        render() {
+        render(lang) {
+          const cat = { fr: 'Biologie & Labo', en: 'Biology & Lab', de: 'Biologie & Labor' }[lang];
+          const entries = {
+            fr: [
+              { name: 'PCR', desc: 'Amplification ciblée de séquences d’ADN pour détection ou génotypage.', icon: ICONS.flask },
+              { name: 'Extraction & séquençage ADN', desc: 'Isolement, purification et lecture de séquences génomiques.', icon: ICONS.flask },
+              { name: 'SDS-PAGE', desc: 'Séparation des protéines selon leur masse moléculaire par électrophorèse.', icon: ICONS.chart },
+              { name: 'Immunofluorescence', desc: 'Marquage par anticorps fluorescents pour localiser des cibles cellulaires.', icon: ICONS.brain },
+              { name: 'ELISA', desc: 'Dosage immunologique quantitatif de protéines ou anticorps en solution.', icon: ICONS.chart },
+              { name: 'FACS', desc: 'Cytométrie en flux pour trier et caractériser des populations cellulaires.', icon: ICONS.user }
+            ],
+            en: [
+              { name: 'PCR', desc: 'Targeted DNA amplification for genotyping, screening, or molecular checks.', icon: ICONS.flask },
+              { name: 'DNA extraction & sequencing', desc: 'Purification and sequence readout of genomic DNA samples.', icon: ICONS.flask },
+              { name: 'SDS-PAGE', desc: 'Electrophoretic separation of proteins by molecular weight.', icon: ICONS.chart },
+              { name: 'Immunofluorescence', desc: 'Fluorescent antibody staining to localize cellular targets.', icon: ICONS.brain },
+              { name: 'ELISA', desc: 'Quantitative plate-based assay for antigens, proteins, or antibodies.', icon: ICONS.chart },
+              { name: 'FACS', desc: 'Flow cytometry to profile and sort distinct cell populations.', icon: ICONS.user }
+            ],
+            de: [
+              { name: 'PCR', desc: 'Gezielte DNA-Amplifikation für Nachweis, Analytik oder Genotypisierung.', icon: ICONS.flask },
+              { name: 'DNA-Extraktion & Sequenzierung', desc: 'Isolierung, Aufreinigung und Sequenzierung genomischer DNA.', icon: ICONS.flask },
+              { name: 'SDS-PAGE', desc: 'Auftrennung von Proteinen nach Molekulargewicht mittels Gelelektrophorese.', icon: ICONS.chart },
+              { name: 'Immunofluorescence', desc: 'Fluoreszenzmarkierung zur Lokalisierung zellulärer Strukturen.', icon: ICONS.brain },
+              { name: 'ELISA', desc: 'Quantitativer Nachweis von Proteinen oder Antikörpern.', icon: ICONS.chart },
+              { name: 'FACS', desc: 'Durchflusszytometrie zur Analyse und Sortierung von Zellpopulationen.', icon: ICONS.user }
+            ]
+          }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-teal-200/80 shadow-sm">
-              ${cardHeader(ICONS.flask, '#059669', 'Biology & Lab', '')}
-              ${chips(['PCR', 'DNA extraction & sequencing', 'SDS-PAGE', 'Immunofluorescence', 'ELISA', 'FACS'], 'bg-teal-50', 'text-teal-900', 'border-teal-200')}
+            <div class="p-4 rounded-2xl bg-white border border-teal-200/80">
+              ${cardHeader(ICONS.flask, '#059669', cat, '')}
+              ${skillCatalog(entries, '#059669', 'border-teal-200/70', 'bg-teal-50', 'text-teal-700')}
             </div>
           `;
         }
@@ -1204,20 +1733,43 @@
         badgeText: '#115e59',
         pos: [-3.5, -4.4, 1.0],
         radius: 0.38,
-        shape: 'ico',
         labelOffset: [0, 0.74, 0],
         camOffset: [1.0, 0.4, 4.8],
-        shortTitle: { fr: 'Data & Outils', en: 'Data & Tools', de: 'Daten & Tools' },
-        countLabel: { fr: '5 logiciels', en: '5 tools', de: '5 Programme' },
-        subtitle: { fr: 'R, MATLAB, SPSS, Prism, Office', en: 'R, MATLAB, SPSS, Prism, Office', de: 'R, MATLAB, SPSS, Prism, Office' },
-        label: { fr: 'Data & Outils', en: 'Data & Tools', de: 'Daten & Tools' },
+        shortTitle: { fr: 'Analyse & Données', en: 'Data & Analysis', de: 'Daten & Analyse' },
+        countLabel: { fr: '5 outils', en: '5 tools', de: '5 Programme' },
+        subtitle: { fr: 'R, MATLAB, IBM SPSS 23, Prism, Microsoft Office', en: 'R, MATLAB, IBM SPSS 23, Prism, Microsoft Office', de: 'R, MATLAB, IBM SPSS 23, Prism, Microsoft Office' },
+        label: { fr: 'Analyse & Données', en: 'Data & Analysis', de: 'Daten & Analyse' },
         badge: { fr: 'Compétences • Analyse', en: 'Skills • Analysis', de: 'Kompetenzen • Analyse' },
-        title: { fr: 'Analyse de données & Outils', en: 'Data Analysis & Tools', de: 'Datenanalyse & Software' },
-        render() {
+        title: { fr: 'Analyse & Données', en: 'Data Analysis & Tools', de: 'Datenanalyse & Software' },
+        render(lang) {
+          const cat = { fr: 'Analyse & Données', en: 'Data & Analysis', de: 'Daten & Analyse' }[lang];
+          const entries = {
+            fr: [
+              { name: 'R', desc: 'Statistiques avancées, modélisation et graphiques reproductibles.', icon: ICONS.chart },
+              { name: 'MATLAB', desc: 'Calcul numérique, traitement du signal (EEG/IRM) et scripts d’analyse.', icon: ICONS.brain },
+              { name: 'IBM SPSS 23', desc: 'Tests statistiques paramétriques/non paramétriques et analyses de variance.', icon: ICONS.chart },
+              { name: 'Prism', desc: 'Graphiques scientifiques, régressions et synthèses de résultats expérimentaux.', icon: ICONS.chart },
+              { name: 'Microsoft Office', desc: 'Structuration de rapports, tableaux de suivi et supports pédagogiques.', icon: ICONS.briefcase }
+            ],
+            en: [
+              { name: 'R', desc: 'Statistical modeling, hypothesis testing, and reproducible publication plots.', icon: ICONS.chart },
+              { name: 'MATLAB', desc: 'Numerical computing, signal processing (EEG/MRI), and custom pipelines.', icon: ICONS.brain },
+              { name: 'IBM SPSS 23', desc: 'ANOVA, regression, and parametric/non-parametric statistical workflows.', icon: ICONS.chart },
+              { name: 'Prism', desc: 'Curve fitting, statistical summaries, and clean scientific figures.', icon: ICONS.chart },
+              { name: 'Microsoft Office', desc: 'Reports, operational tracking sheets, and teaching materials.', icon: ICONS.briefcase }
+            ],
+            de: [
+              { name: 'R', desc: 'Statistische Modellierung, Auswertungen und reproduzierbare Grafiken.', icon: ICONS.chart },
+              { name: 'MATLAB', desc: 'Numerische Berechnungen, Signalverarbeitung (EEG/MRT) und Skripte.', icon: ICONS.brain },
+              { name: 'IBM SPSS 23', desc: 'Varianzanalysen, Tests und klassische Statistik-Workflows.', icon: ICONS.chart },
+              { name: 'Prism', desc: 'Wissenschaftliche Diagramme, Regressionen und Ergebnisdarstellung.', icon: ICONS.chart },
+              { name: 'Microsoft Office', desc: 'Berichte, Übersichten und Unterrichtsmaterialien.', icon: ICONS.briefcase }
+            ]
+          }[lang];
           return `
-            <div class="p-4 rounded-2xl bg-white/90 border border-cyan-200/80 shadow-sm">
-              ${cardHeader(ICONS.chart, '#0d9488', 'Data & Analysis', '')}
-              ${chips(['R', 'MATLAB', 'IBM SPSS Statistics 23', 'Prism', 'Microsoft Office'], 'bg-cyan-50', 'text-cyan-900', 'border-cyan-200')}
+            <div class="p-4 rounded-2xl bg-white border border-cyan-200/80">
+              ${cardHeader(ICONS.chart, '#0d9488', cat, '')}
+              ${skillCatalog(entries, '#0d9488', 'border-cyan-200/70', 'bg-cyan-50', 'text-cyan-700')}
             </div>
           `;
         }
@@ -1225,21 +1777,29 @@
     };
 
     /**
-     * Renders the 2D Printable Classic CV in the active language.
+     * Génère la vue CV classique 2D imprimable.
      */
     function renderClassicView(lang) {
       const t = UI_TEXT[lang];
       document.getElementById('classic-header-label').textContent = t.classicHeader;
-      document.getElementById('classic-print-btn').textContent = t.classicPrint;
       document.getElementById('classic-back-btn').textContent = t.classicBack;
 
       const eduIds = ['edu_hep', 'edu_msc', 'edu_bsc'];
       const expIds = ['exp_now', 'exp_posture', 'exp_pt', 'exp_vr', 'exp_teacher', 'exp_army', 'exp_early'];
 
+      const sNeuro = lang === 'fr' ? 'Neuro &amp; Imagerie' : lang === 'de' ? 'Neuro &amp; Bildgebung' : 'Neuro &amp; Imaging';
+      const sBio = lang === 'fr' ? 'Biologie &amp; Labo' : lang === 'de' ? 'Biologie &amp; Labor' : 'Biology &amp; Lab';
+      const sBioTxt = lang === 'fr'
+        ? 'PCR, Extraction &amp; séquençage ADN, SDS-PAGE, Immunofluorescence, ELISA, FACS'
+        : lang === 'de'
+          ? 'PCR, DNA-Extraktion &amp; Sequenzierung, SDS-PAGE, Immunfluoreszenz, ELISA, FACS'
+          : 'PCR, DNA extraction &amp; sequencing, SDS-PAGE, Immunofluorescence, ELISA, FACS';
+      const sData = lang === 'fr' ? 'Analyse &amp; Données' : lang === 'de' ? 'Daten &amp; Analyse' : 'Data &amp; Analysis';
+
       document.getElementById('classic-view-body').innerHTML = `
-        <div class="bg-white rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-200/80 overflow-hidden">
-          <div class="h-2 w-full flex">
-            <div class="flex-1 bg-[#6366f1]"></div>
+        <div class="bg-white rounded-lg border border-slate-300 overflow-hidden">
+          <div class="h-1.5 w-full flex">
+            <div class="flex-1 bg-[#4f46e5]"></div>
             <div class="flex-1 bg-[#2563eb]"></div>
             <div class="flex-1 bg-[#d97706]"></div>
             <div class="flex-1 bg-[#059669]"></div>
@@ -1247,7 +1807,7 @@
 
           <div class="p-6 sm:p-10 space-y-8">
             <header class="border-b border-slate-200 pb-6">
-              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">ROMAIN BOVET</h1>
+              <h1 class="text-3xl sm:text-4xl text-slate-900">ROMAIN BOVET</h1>
               <p class="mt-3 text-sm leading-relaxed text-slate-600 max-w-4xl">${t.intro}</p>
               <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
                 <span>${t.personal.addr}</span>
@@ -1269,7 +1829,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div class="space-y-6 lg:border-r lg:border-slate-200 lg:pr-7">
                 <div>
-                  <h2 class="text-xs font-bold uppercase tracking-widest text-[#2563eb] mb-3">${t.languages}</h2>
+                  <h2 class="text-xs font-bold text-[#2563eb] mb-3">${t.languages}</h2>
                   <div class="space-y-2.5">
                     ${t.langList.map(l => `
                       <div>
@@ -1286,24 +1846,24 @@
                 </div>
 
                 <div>
-                  <h2 class="text-xs font-bold uppercase tracking-widest text-[#059669] mb-2">${t.skillSection}</h2>
-                  <p class="text-[11px] font-bold text-slate-700 mt-2">Neuro &amp; Imaging</p>
-                  <p class="text-xs text-slate-600">MRI/fMRI, EEG, Cartool EEG analysis, MITK, Xjview, SPM12, MRIcron, ImageJ</p>
-                  <p class="text-[11px] font-bold text-slate-700 mt-2">Biology &amp; Lab</p>
-                  <p class="text-xs text-slate-600">PCR, DNA extraction &amp; sequencing, SDS-PAGE, Immunofluorescence, ELISA, FACS</p>
-                  <p class="text-[11px] font-bold text-slate-700 mt-2">Data &amp; Tools</p>
-                  <p class="text-xs text-slate-600">R, MATLAB, IBM SPSS Statistics 23, Prism, Microsoft Office</p>
+                  <h2 class="text-xs font-bold text-[#059669] mb-2">${t.skillSection}</h2>
+                  <p class="text-[11px] font-bold text-slate-700 mt-2">${sNeuro}</p>
+                  <p class="text-xs text-slate-600">MRI/fMRI, EEG, Cartool, MITK, Xjview, SPM12, MRIcron, ImageJ</p>
+                  <p class="text-[11px] font-bold text-slate-700 mt-2">${sBio}</p>
+                  <p class="text-xs text-slate-600">${sBioTxt}</p>
+                  <p class="text-[11px] font-bold text-slate-700 mt-2">${sData}</p>
+                  <p class="text-xs text-slate-600">R, MATLAB, IBM SPSS 23, Prism, Microsoft Office</p>
                 </div>
 
                 <div>
-                  <h2 class="text-xs font-bold uppercase tracking-widest text-[#d97706] mb-1">${t.interests}</h2>
-                  ${chips(t.interestTags, 'bg-orange-50', 'text-orange-900', 'border-orange-200/80')}
+                  <h2 class="text-xs font-bold text-[#d97706] mb-1">${t.interests}</h2>
+                  ${interestChips(t.interestsList)}
                 </div>
               </div>
 
               <div class="lg:col-span-2 space-y-7">
                 <div>
-                  <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-2 mb-3">
+                  <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
                     <span class="w-3 h-3 rounded-full bg-[#2563eb]"></span>
                     ${t.eduSection}
                   </h2>
@@ -1322,7 +1882,7 @@
                 </div>
 
                 <div>
-                  <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-2 mb-3">
+                  <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
                     <span class="w-3 h-3 rounded-full bg-[#d97706]"></span>
                     ${t.expSection}
                   </h2>
@@ -1347,7 +1907,7 @@
     }
 
     /**
-     * Switches UI language across HUD, floating 3D labels, active drawer, and 2D CV.
+     * Change la langue de toute l'application (FR | EN | DE).
      */
     function setLanguage(lang) {
       currentLang = lang;
@@ -1358,7 +1918,6 @@
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-lang-de').classList.toggle('active', lang === 'de');
 
-      document.getElementById('hud-subtitle').textContent = t.subtitle;
       document.getElementById('hud-controls-hint').textContent = t.controlsHint;
       document.getElementById('nav-brain').textContent = t.navBrain;
       document.getElementById('nav-edu').textContent = t.navEdu;
@@ -1380,7 +1939,7 @@
       renderClassicView(lang);
     }
 
-    // === THREE.JS SCENE ===
+    // === SCÈNE THREE.JS ===
     let scene, camera, renderer, controls, raycaster, pointer;
     let brainGroup;
     const nodeMeshes = {};
@@ -1393,6 +1952,7 @@
     let desiredCamPos = overviewCamPos.clone();
     let desiredTarget = overviewTarget.clone();
     let isTransitioning = false;
+    let sceneReady = false;
 
     const container = document.getElementById('canvas-container');
     const labelsContainer = document.getElementById('labels-container');
@@ -1400,45 +1960,57 @@
     const classicView = document.getElementById('classic-view');
 
     function initScene() {
-      scene = new THREE.Scene();
+      try {
+        scene = new THREE.Scene();
 
-      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 120);
-      camera.position.copy(overviewCamPos);
+        camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 120);
+        camera.position.copy(overviewCamPos);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      container.appendChild(renderer.domElement);
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
 
-      controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.06;
-      controls.minDistance = 3.2;
-      controls.maxDistance = 26;
-      controls.target.copy(overviewTarget);
-      controls.addEventListener('start', () => { isTransitioning = false; });
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 3.2;
+        controls.maxDistance = 26;
+        controls.target.copy(overviewTarget);
+        controls.addEventListener('start', () => { isTransitioning = false; });
 
-      raycaster = new THREE.Raycaster();
-      pointer = new THREE.Vector2();
+        raycaster = new THREE.Raycaster();
+        pointer = new THREE.Vector2();
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.94));
-      const key = new THREE.DirectionalLight(0xffffff, 0.72);
-      key.position.set(8, 12, 10);
-      scene.add(key);
-      const fill = new THREE.DirectionalLight(0xe0e7ff, 0.52);
-      fill.position.set(-10, -6, -6);
-      scene.add(fill);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.94));
+        const key = new THREE.DirectionalLight(0xffffff, 0.72);
+        key.position.set(8, 12, 10);
+        scene.add(key);
 
-      buildBackgroundParticles();
-      buildStylizedBrain();
-      buildNeuralBranches();
-      createFloatingLabels();
-      bindEvents();
-      setLanguage('fr');
+        buildBackgroundParticles();
+        buildStylizedBrain();
+        buildNeuralBranches();
+        createFloatingLabels();
+        bindEvents();
+        setLanguage('fr');
+        sceneReady = true;
+      } catch (err) {
+        console.error('WebGL init error:', err);
+        container.innerHTML = `
+          <div class="flex h-full w-full items-center justify-center p-6 text-center">
+            <div class="glass-panel rounded-md p-6 max-w-md">
+              <p class="font-semibold text-slate-900 mb-2">Aperçu 3D indisponible</p>
+              <p class="text-xs text-slate-600 mb-4">Votre navigateur ne supporte pas WebGL. Utilisez la vue CV classique pour consulter l'intégralité du profil.</p>
+              <button type="button" onclick="document.getElementById('classic-view').classList.add('open')" class="rounded-md bg-slate-900 text-white px-4 py-2 text-xs font-semibold">Ouvrir la vue CV classique</button>
+            </div>
+          </div>
+        `;
+        renderClassicView('fr');
+      }
     }
 
     function buildBackgroundParticles() {
-      const count = 120;
+      const count = 110;
       const pos = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
         pos[i * 3] = (Math.random() - 0.5) * 30;
@@ -1447,126 +2019,401 @@
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.06, color: 0x0f1f2b, transparent: true, opacity: 0.2 })));
+      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.055, color: 0x0f1f2b, transparent: true, opacity: 0.18 })));
     }
 
-    /** Cerveau minimaliste : deux hémisphères au trait, neurones corticaux reliés entre voisins, arcs du corps calleux. */
+    /**
+     * Cerveau 3D stylisé et minimaliste :
+     * - Deux hémisphères indigo translucides (#4f46e5, opacité 0.08), allongés en Z et aplatis dessous
+     * - Contours fins externes via EdgesGeometry (opacité 0.25)
+     * - Connectome minimal de nœuds corticaux indigo (#4f46e5) et pêche-corail (#fb923c)
+     *   reliés par des courbes de Bézier fines (QuadraticBezierCurve3)
+     * - Arcs du corps calleux reliant les deux hémisphères
+     */
     function buildStylizedBrain() {
       brainGroup = new THREE.Group();
       scene.add(brainGroup);
 
-      const ACC = 0x4f46e5;
-      const shellMat = new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: 0.16 });
-      const netMat = new THREE.LineBasicMaterial({ color: ACC, transparent: true, opacity: 0.55 });
-      const dotGeo = new THREE.SphereGeometry(0.05, 10, 10);
-      const dotMat = new THREE.MeshBasicMaterial({ color: ACC });
-      const cortex = { '-1': [], '1': [] };
+      const INDIGO = 0x4f46e5;
+      const PEACH = 0xfb923c;
 
-      function hemisphere(side) {
-        const g = new THREE.IcosahedronGeometry(1.05, 2);
+      const hemiShellMat = new THREE.MeshBasicMaterial({
+        color: INDIGO,
+        transparent: true,
+        opacity: 0.08,
+        depthWrite: false
+      });
+      const contourMat = new THREE.LineBasicMaterial({
+        color: INDIGO,
+        transparent: true,
+        opacity: 0.25
+      });
+      const filamentMat = new THREE.LineBasicMaterial({
+        color: INDIGO,
+        transparent: true,
+        opacity: 0.44
+      });
+      const accentFilamentMat = new THREE.LineBasicMaterial({
+        color: PEACH,
+        transparent: true,
+        opacity: 0.48
+      });
+
+      const dotGeo = new THREE.SphereGeometry(0.05, 10, 10);
+      const indigoDotMat = new THREE.MeshBasicMaterial({ color: INDIGO });
+      const peachDotMat = new THREE.MeshBasicMaterial({ color: PEACH });
+
+      const bridgeLeft = [];
+      const bridgeRight = [];
+
+      function addCorticalNode(x, y, z, isPeach) {
+        const v = new THREE.Vector3(x, y, z);
+        const dot = new THREE.Mesh(dotGeo, isPeach ? peachDotMat : indigoDotMat);
+        dot.position.copy(v);
+        brainGroup.add(dot);
+        return v;
+      }
+
+      function addCurve(a, b, lift, mat) {
+        const mid = a.clone().lerp(b, 0.5).add(lift);
+        const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+        brainGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(18)), mat));
+      }
+
+      function createHemisphere(side) {
+        const g = new THREE.IcosahedronGeometry(1.0, 2);
         const p = g.attributes.position;
         for (let i = 0; i < p.count; i++) {
-          let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+          let x = p.getX(i);
+          let y = p.getY(i);
+          let z = p.getZ(i);
           if (side * x < 0) x *= 0.28;
+          x *= 0.92;
           z *= 1.32;
-          y *= 0.96;
-          if (y < -0.25) y = -0.25 + (y + 0.25) * 0.55;
-          const wave = Math.sin(x * 4.2 + z * 3.1) * Math.cos(y * 3.8) * 0.045;
-          p.setXYZ(i, x + wave, y + wave * 0.7, z + wave);
+          y *= 0.94;
+          if (y < -0.24) y = -0.24 + (y + 0.24) * 0.52;
+          p.setXYZ(i, x, y, z);
         }
-        const shell = new THREE.LineSegments(new THREE.EdgesGeometry(g), shellMat);
-        shell.position.x = side * 0.62;
-        brainGroup.add(shell);
+        g.computeVertexNormals();
 
-        const neurons = [];
-        const step = Math.max(1, Math.floor(p.count / 34));
-        for (let i = 0; i < p.count; i += step) {
-          const v = new THREE.Vector3(p.getX(i) + side * 0.62, p.getY(i), p.getZ(i));
-          if (neurons.some(q => q.distanceTo(v) < 0.2)) continue;
-          neurons.push(v);
-          const dot = new THREE.Mesh(dotGeo, dotMat);
-          dot.position.copy(v);
-          brainGroup.add(dot);
-        }
-        cortex[side] = neurons;
+        const mesh = new THREE.Mesh(g, hemiShellMat);
+        mesh.position.x = side * 0.36;
+        brainGroup.add(mesh);
 
-        const links = [];
-        neurons.forEach((a, i) => {
-          neurons.map((b, j) => ({ b, j, d: a.distanceTo(b) }))
-            .filter(o => o.j !== i)
-            .sort((u, w) => u.d - w.d)
-            .slice(0, 2)
-            .forEach(o => links.push(a, o.b));
-        });
-        brainGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(links), netMat));
-      }
-      hemisphere(-1);
-      hemisphere(1);
+        const wire = new THREE.LineSegments(new THREE.EdgesGeometry(g), contourMat);
+        wire.position.x = side * 0.36;
+        brainGroup.add(wire);
 
-      const L = cortex['-1'], R = cortex['1'];
-      for (let i = 0; i < Math.min(L.length, R.length, 10); i++) {
-        const a = L[i], b = R[(i * 3) % R.length];
-        const mid = a.clone().lerp(b, 0.5).add(new THREE.Vector3(0, 0.25, 0));
-        const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-        brainGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(16)), netMat));
+        // Connectome minimaliste de surface (rapproché pour suivre l'offset X = 0.36)
+        const s = side;
+        const nFront = addCorticalNode(s * 0.52, 0.34, 0.92, true);
+        const nTop1  = addCorticalNode(s * 0.42, 0.78, 0.34, false);
+        const nTop2  = addCorticalNode(s * 0.44, 0.74, -0.34, true);
+        const nMid1  = addCorticalNode(s * 0.74, 0.32, 0.22, false);
+        const nMid2  = addCorticalNode(s * 0.75, 0.24, -0.44, false);
+        const nLow   = addCorticalNode(s * 0.64, -0.06, 0.42, false);
+        const nBack  = addCorticalNode(s * 0.52, 0.16, -0.92, true);
+
+        addCurve(nFront, nTop1, new THREE.Vector3(s * 0.12, 0.16, 0.08), accentFilamentMat);
+        addCurve(nTop1,  nTop2, new THREE.Vector3(s * 0.06, 0.16, 0), filamentMat);
+        addCurve(nTop1,  nMid1, new THREE.Vector3(s * 0.16, 0.06, 0.04), filamentMat);
+        addCurve(nMid1,  nMid2, new THREE.Vector3(s * 0.14, 0.08, -0.02), accentFilamentMat);
+        addCurve(nTop2,  nMid2, new THREE.Vector3(s * 0.12, 0.06, -0.06), filamentMat);
+        addCurve(nMid2,  nBack, new THREE.Vector3(s * 0.1, 0.04, -0.1), accentFilamentMat);
+        addCurve(nFront, nLow,  new THREE.Vector3(s * 0.12, -0.04, 0.06), filamentMat);
+        addCurve(nLow,   nMid1, new THREE.Vector3(s * 0.1, 0.02, -0.04), filamentMat);
+        addCurve(nLow,   nBack, new THREE.Vector3(s * 0.14, -0.1, -0.12), filamentMat);
+
+        if (s < 0) bridgeLeft.push(nTop1, nTop2, nMid1, nMid2);
+        else bridgeRight.push(nTop1, nTop2, nMid1, nMid2);
       }
 
-      const hitSphere = new THREE.Mesh(new THREE.SphereGeometry(1.55, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+      createHemisphere(-1);
+      createHemisphere(1);
+
+      // Arcs du corps calleux entre les deux hémisphères
+      const ccMat = new THREE.LineBasicMaterial({ color: INDIGO, transparent: true, opacity: 0.34 });
+      for (let i = 0; i < bridgeLeft.length; i++) {
+        addCurve(bridgeLeft[i], bridgeRight[i], new THREE.Vector3(0, 0.22, 0), ccMat);
+      }
+
+      // Sphère invisible de collision pour faciliter le clic
+      const hitSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(1.55, 16, 16),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
       hitSphere.userData = { nodeId: 'brain' };
       brainGroup.add(hitSphere);
       interactiveMeshes.push(hitSphere);
       nodeMeshes.brain = brainGroup;
     }
 
-    /** Axone au trait fin, bouton synaptique (anneau + bulbe, séparé du neurone cible par une fente) et potentiel d'action. */
-    function addAxon(startArr, endArr, colorHex, speed, startR, endR) {
+    /**
+     * Crée une icône 3D minimaliste procédurale adaptée au titre de chaque nœud,
+     * placée au centre de la cage filaire du neurone.
+     */
+    function createNodeIcon(nodeId, colorHex, r) {
+      const icon = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.35,
+        metalness: 0.1
+      });
+      const darkMat = new THREE.MeshStandardMaterial({
+        color: 0x0f1f2b,
+        roughness: 0.4,
+        metalness: 0.2
+      });
+      const s = r * 0.42;
+
+      switch (nodeId) {
+        case 'edu_hub': {
+          // Toque universitaire / diplôme minimaliste
+          const capTop = new THREE.Mesh(new THREE.BoxGeometry(s * 1.7, s * 0.16, s * 1.7), mat);
+          capTop.position.y = s * 0.28;
+          capTop.rotation.y = Math.PI / 4;
+          icon.add(capTop);
+          const base = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.52, s * 0.62, s * 0.56, 16), mat);
+          base.position.y = -s * 0.06;
+          icon.add(base);
+          const tassel = new THREE.Mesh(new THREE.BoxGeometry(s * 0.1, s * 0.72, s * 0.1), darkMat);
+          tassel.position.set(s * 0.82, -s * 0.08, 0);
+          icon.add(tassel);
+          break;
+        }
+        case 'edu_hep': {
+          // Livre ouvert minimaliste (pédagogie & transmission)
+          const leftPage = new THREE.Mesh(new THREE.BoxGeometry(s * 0.85, s * 0.12, s * 1.15), mat);
+          leftPage.position.set(-s * 0.42, 0, 0);
+          leftPage.rotation.z = 0.28;
+          const rightPage = new THREE.Mesh(new THREE.BoxGeometry(s * 0.85, s * 0.12, s * 1.15), mat);
+          rightPage.position.set(s * 0.42, 0, 0);
+          rightPage.rotation.z = -0.28;
+          const spine = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.09, s * 0.09, s * 1.18, 10), darkMat);
+          spine.rotation.x = Math.PI / 2;
+          spine.position.y = -s * 0.12;
+          icon.add(leftPage, rightPage, spine);
+          break;
+        }
+        case 'exp_now':
+        case 'exp_teacher': {
+          // Tableau noir d'enseignement minimaliste
+          const board = new THREE.Mesh(new THREE.BoxGeometry(s * 1.55, s * 0.95, s * 0.12), darkMat);
+          board.position.y = s * 0.12;
+          const frameTop = new THREE.Mesh(new THREE.BoxGeometry(s * 1.65, s * 0.1, s * 0.16), mat);
+          frameTop.position.set(0, s * 0.62, 0);
+          const frameBot = frameTop.clone();
+          frameBot.position.y = -s * 0.38;
+          const legL = new THREE.Mesh(new THREE.BoxGeometry(s * 0.1, s * 0.65, s * 0.1), mat);
+          legL.position.set(-s * 0.55, -s * 0.68, 0);
+          const legR = legL.clone();
+          legR.position.x = s * 0.55;
+          icon.add(board, frameTop, frameBot, legL, legR);
+          break;
+        }
+        case 'edu_msc':
+        case 'skill_neuro': {
+          // Mini synapse / neurone à deux sphères reliées
+          const n1 = new THREE.Mesh(new THREE.SphereGeometry(s * 0.48, 14, 14), mat);
+          n1.position.set(-s * 0.55, s * 0.12, 0);
+          const n2 = new THREE.Mesh(new THREE.SphereGeometry(s * 0.36, 14, 14), mat);
+          n2.position.set(s * 0.62, -s * 0.16, 0);
+          const axon = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.09, s * 0.09, s * 1.15, 8), darkMat);
+          axon.rotation.z = Math.PI / 2 - 0.22;
+          axon.position.set(0.03, -0.02, 0);
+          icon.add(n1, n2, axon);
+          break;
+        }
+        case 'exp_hub': {
+          // Mallette professionnelle minimaliste
+          const bag = new THREE.Mesh(new THREE.BoxGeometry(s * 1.55, s * 1.05, s * 0.52), mat);
+          const handle = new THREE.Mesh(new THREE.TorusGeometry(s * 0.34, s * 0.08, 8, 16, Math.PI), darkMat);
+          handle.position.y = s * 0.52;
+          const clasp = new THREE.Mesh(new THREE.BoxGeometry(s * 0.24, s * 0.22, s * 0.58), darkMat);
+          clasp.position.y = s * 0.1;
+          icon.add(bag, handle, clasp);
+          break;
+        }
+        case 'exp_posture': {
+          // Trois piliers / façade d'entreprise (Lausanne, Bienne, Genève)
+          const p1 = new THREE.Mesh(new THREE.BoxGeometry(s * 0.28, s * 1.1, s * 0.28), mat);
+          p1.position.set(-s * 0.52, -s * 0.05, 0);
+          const p2 = p1.clone();
+          p2.position.x = 0;
+          const p3 = p1.clone();
+          p3.position.x = s * 0.52;
+          const base = new THREE.Mesh(new THREE.BoxGeometry(s * 1.65, s * 0.18, s * 0.55), darkMat);
+          base.position.y = -s * 0.68;
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(s * 1.18, s * 0.45, 4), mat);
+          roof.rotation.y = Math.PI / 4;
+          roof.position.y = s * 0.72;
+          icon.add(p1, p2, p3, base, roof);
+          break;
+        }
+        case 'exp_pt': {
+          // Haltère minimaliste
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.12, s * 0.12, s * 1.65, 10), darkMat);
+          bar.rotation.z = Math.PI / 2;
+          const w1 = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.45, s * 0.45, s * 0.32, 14), mat);
+          w1.rotation.z = Math.PI / 2;
+          w1.position.x = -s * 0.68;
+          const w2 = w1.clone();
+          w2.position.x = s * 0.68;
+          icon.add(bar, w1, w2);
+          break;
+        }
+        case 'exp_army': {
+          // Croix médicale minimaliste
+          const hBar = new THREE.Mesh(new THREE.BoxGeometry(s * 1.5, s * 0.5, s * 0.42), mat);
+          const vBar = new THREE.Mesh(new THREE.BoxGeometry(s * 0.5, s * 1.5, s * 0.42), mat);
+          icon.add(hBar, vBar);
+          break;
+        }
+        case 'exp_early': {
+          // Badge / écusson prisme minimaliste
+          const shield = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.72, s * 0.42, s * 1.25, 6), mat);
+          shield.rotation.x = Math.PI / 2;
+          const core = new THREE.Mesh(new THREE.OctahedronGeometry(s * 0.32, 0), darkMat);
+          core.position.z = s * 0.24;
+          icon.add(shield, core);
+          break;
+        }
+        case 'skill_hub': {
+          // Engrenage minimaliste (savoir-faire & outils)
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(s * 0.56, s * 0.16, 10, 20), mat);
+          const hubCore = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.26, s * 0.26, s * 0.36, 12), darkMat);
+          hubCore.rotation.x = Math.PI / 2;
+          icon.add(ring, hubCore);
+          for (let i = 0; i < 6; i++) {
+            const angle = (i * Math.PI) / 3;
+            const tooth = new THREE.Mesh(new THREE.BoxGeometry(s * 0.28, s * 0.28, s * 0.28), mat);
+            tooth.position.set(Math.cos(angle) * s * 0.74, Math.sin(angle) * s * 0.74, 0);
+            tooth.rotation.z = angle;
+            icon.add(tooth);
+          }
+          break;
+        }
+        case 'skill_data': {
+          // Graphique en barres 3D minimaliste (3 barres croissantes)
+          const b1 = new THREE.Mesh(new THREE.BoxGeometry(s * 0.36, s * 0.65, s * 0.36), mat);
+          b1.position.set(-s * 0.52, -s * 0.32, 0);
+          const b2 = new THREE.Mesh(new THREE.BoxGeometry(s * 0.36, s * 1.1, s * 0.36), mat);
+          b2.position.set(0, -s * 0.1, 0);
+          const b3 = new THREE.Mesh(new THREE.BoxGeometry(s * 0.36, s * 1.55, s * 0.36), mat);
+          b3.position.set(s * 0.52, s * 0.12, 0);
+          icon.add(b1, b2, b3);
+          break;
+        }
+        default: {
+          icon.add(new THREE.Mesh(new THREE.OctahedronGeometry(s * 0.75, 0), mat));
+        }
+      }
+      return icon;
+    }
+
+    /**
+     * Axone au trait fin, bouton synaptique (anneau + bulbe) et impulsion lente/espacée.
+     */
+    function addAxon(startArr, endArr, colorHex, startR, endR) {
       const start = new THREE.Vector3(...startArr);
       const end = new THREE.Vector3(...endArr);
       const dir = end.clone().sub(start).normalize();
       const a = start.clone().addScaledVector(dir, startR);
       const b = end.clone().addScaledVector(dir, -endR * 1.45);
-      const jit = () => new THREE.Vector3((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6);
-      const curve = new THREE.CatmullRomCurve3([a, a.clone().lerp(b, 0.35).add(jit()), a.clone().lerp(b, 0.7).add(jit()), b]);
+      const jit = () => new THREE.Vector3(
+        (Math.random() - 0.5) * 0.6,
+        (Math.random() - 0.5) * 0.6,
+        (Math.random() - 0.5) * 0.6
+      );
+      const curve = new THREE.CatmullRomCurve3([
+        a,
+        a.clone().lerp(b, 0.35).add(jit()),
+        a.clone().lerp(b, 0.7).add(jit()),
+        b
+      ]);
+
       scene.add(new THREE.Line(
         new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
         new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.55 })
       ));
 
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 8, 28), new THREE.MeshBasicMaterial({ color: colorHex }));
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.1, 0.012, 8, 28),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
       ring.position.copy(b);
       ring.lookAt(b.clone().add(curve.getTangent(1)));
       scene.add(ring);
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), new THREE.MeshBasicMaterial({ color: colorHex }));
+
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 10, 10),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
       bulb.position.copy(b);
       scene.add(bulb);
 
-      const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 12), new THREE.MeshBasicMaterial({ color: 0x0f1f2b }));
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x0f1f2b,
+        transparent: true,
+        opacity: 0
+      });
+      const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), mat);
+      pulse.visible = false;
       scene.add(pulse);
-      pulses.push({ curve, mesh: pulse, speed, progress: Math.random() });
+
+      const travelDuration = 10 + Math.random() * 6;
+      const pauseDuration = 7 + Math.random() * 8;
+      const cycleDuration = travelDuration + pauseDuration;
+      pulses.push({
+        curve,
+        mesh: pulse,
+        mat,
+        phase: Math.random() * cycleDuration,
+        travelDuration,
+        cycleDuration
+      });
     }
 
-    /** Chaque nœud est un neurone stylisé : soma plein, membrane filaire, dendrites bifurquées. */
+    /**
+     * Chaque pôle et sous-nœud possède une cage filaire distincte par branche
+     * (Éducation: Octaèdre, Expériences: Dodécaèdre, Compétences: Icosaèdre)
+     * et une icône 3D minimaliste sur mesure à l'intérieur.
+     */
     function buildNeuralBranches() {
       Object.values(NODES).forEach(n => {
         if (n.type === 'brain') return;
         const hub = n.type === 'hub';
-        if (hub) addAxon([0, 0, 0], n.pos, n.color, 0.24, 1.25, n.radius);
-        else if (n.parent) addAxon(NODES[n.parent].pos, n.pos, n.color, 0.34, NODES[n.parent].radius * 1.2, n.radius);
+        if (hub) addAxon([0, 0, 0], n.pos, n.color, 1.3, n.radius);
+        else if (n.parent) addAxon(NODES[n.parent].pos, n.pos, n.color, NODES[n.parent].radius * 1.2, n.radius);
 
         const g = new THREE.Group();
         g.position.set(...n.pos);
-        g.add(new THREE.Mesh(new THREE.SphereGeometry(n.radius * (hub ? 0.5 : 0.42), 20, 20), new THREE.MeshBasicMaterial({ color: n.color })));
+
+        // Icône 3D sur mesure au centre du neurone
+        const iconMesh = createNodeIcon(n.id, n.color, n.radius * (hub ? 1.05 : 1.0));
+        g.add(iconMesh);
+
+        // Cage filaire distincte selon le groupe
+        let cageGeo;
+        if (n.id.startsWith('edu')) {
+          cageGeo = new THREE.OctahedronGeometry(n.radius * 1.12, 0);
+        } else if (n.id.startsWith('exp')) {
+          cageGeo = new THREE.DodecahedronGeometry(n.radius * 1.12, 0);
+        } else {
+          cageGeo = new THREE.IcosahedronGeometry(n.radius * 1.12, 0);
+        }
         g.add(new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(n.radius * 1.1, 1)),
-          new THREE.LineBasicMaterial({ color: n.color, transparent: true, opacity: 0.6 })
+          new THREE.EdgesGeometry(cageGeo),
+          new THREE.LineBasicMaterial({ color: n.color, transparent: true, opacity: 0.58 })
         ));
 
-        const pts = [], tips = [];
+        const pts = [];
+        const tips = [];
         const count = hub ? 7 : 5;
         for (let i = 0; i < count; i++) {
           const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
           const side = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize().multiplyScalar(n.radius * 0.3);
-          const root = dir.clone().multiplyScalar(n.radius * 1.1);
+          const root = dir.clone().multiplyScalar(n.radius * 1.12);
           const fork = dir.clone().multiplyScalar(n.radius * (hub ? 1.9 : 1.6));
           const t1 = fork.clone().addScaledVector(dir, n.radius * 0.35).add(side);
           const t2 = fork.clone().addScaledVector(dir, n.radius * 0.35).sub(side);
@@ -1575,13 +2422,20 @@
         }
         g.add(new THREE.LineSegments(
           new THREE.BufferGeometry().setFromPoints(pts),
-          new THREE.LineBasicMaterial({ color: n.color, transparent: true, opacity: 0.65 })
+          new THREE.LineBasicMaterial({ color: n.color, transparent: true, opacity: 0.62 })
         ));
         const tipGeo = new THREE.SphereGeometry(n.radius * 0.07, 8, 8);
         const tipMat = new THREE.MeshBasicMaterial({ color: n.color });
-        tips.forEach(t => { const m = new THREE.Mesh(tipGeo, tipMat); m.position.copy(t); g.add(m); });
+        tips.forEach(t => {
+          const m = new THREE.Mesh(tipGeo, tipMat);
+          m.position.copy(t);
+          g.add(m);
+        });
 
-        const hit = new THREE.Mesh(new THREE.SphereGeometry(n.radius * 2, 12, 12), new THREE.MeshBasicMaterial({ visible: false }));
+        const hit = new THREE.Mesh(
+          new THREE.SphereGeometry(n.radius * 2, 12, 12),
+          new THREE.MeshBasicMaterial({ visible: false })
+        );
         hit.userData = { nodeId: n.id };
         g.add(hit);
         scene.add(g);
@@ -1740,26 +2594,40 @@
 
     function animate() {
       requestAnimationFrame(animate);
+      if (!sceneReady) return;
+
       const t = performance.now() * 0.001;
 
       if (brainGroup) {
-        brainGroup.rotation.y = Math.sin(t * 0.25) * 0.35;
-        brainGroup.position.y = Math.sin(t * 1.1) * 0.07;
-        const s = (hoveredNodeId === 'brain' || activeNodeId === 'brain') ? 1.08 : 1.0;
+        brainGroup.rotation.y = Math.sin(t * 0.22) * 0.3;
+        brainGroup.position.y = Math.sin(t * 0.9) * 0.06;
+        const s = (hoveredNodeId === 'brain' || activeNodeId === 'brain') ? 1.07 : 1.0;
         brainGroup.scale.lerp(new THREE.Vector3(s, s, s), 0.12);
       }
 
       Object.keys(nodeMeshes).forEach(id => {
         if (id === 'brain') return;
         const m = nodeMeshes[id];
-        m.rotation.y += 0.004;
+        m.rotation.y += 0.0012;
         const targetS = (hoveredNodeId === id || activeNodeId === id) ? 1.24 : 1.0;
         m.scale.lerp(new THREE.Vector3(targetS, targetS, targetS), 0.14);
       });
 
+      // Impulsions axonales discrètes, lentes et espacées avec fondu et pause
       pulses.forEach(p => {
-        p.progress = (p.progress + p.speed * 0.008) % 1;
-        p.mesh.position.copy(p.curve.getPoint(p.progress));
+        const cyclePos = (t + p.phase) % p.cycleDuration;
+        if (cyclePos <= p.travelDuration) {
+          const u = cyclePos / p.travelDuration;
+          p.mesh.visible = true;
+          p.mesh.position.copy(p.curve.getPoint(u));
+          let fade = 1.0;
+          if (u < 0.18) fade = u / 0.18;
+          else if (u > 0.82) fade = (1.0 - u) / 0.18;
+          p.mat.opacity = 0.65 * fade;
+        } else {
+          p.mesh.visible = false;
+          p.mat.opacity = 0;
+        }
       });
 
       if (isTransitioning) {
